@@ -1,0 +1,77 @@
+{
+  "source": "depannage_messagerie.docx",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Dépannage de la messagerie\nRéférence : PROC-MSG-01\nVersion : 1.0\nStatut : En vigueur\nType : Dépannage\nCatégorie : Messagerie\nSystème : Windows 10 et 11",
+      "source": "depannage_messagerie.docx",
+      "titre": "depannage messagerie",
+      "reference": "DEPANNAGE_MESSAGERIE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": null,
+      "obsolete": false
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Vérifier les incidents\nConsultez l'état du service messagerie pour votre site.",
+      "source": "depannage_messagerie.docx",
+      "titre": "depannage messagerie",
+      "reference": "DEPANNAGE_MESSAGERIE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 1,
+      "obsolete": false
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Tester la version web\nOuvrez la messagerie web depuis le portail officiel. Attention : n'utilisez jamais un lien reçu par courriel pour vous connecter.",
+      "source": "depannage_messagerie.docx",
+      "titre": "depannage messagerie",
+      "reference": "DEPANNAGE_MESSAGERIE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 2,
+      "obsolete": false
+    },
+    {
+      "numero": 4,
+      "texte": "Étape 3 - Vérifier le mode hors connexion\nDans le client de messagerie, désactivez le mode Travailler hors connexion.",
+      "source": "depannage_messagerie.docx",
+      "titre": "depannage messagerie",
+      "reference": "DEPANNAGE_MESSAGERIE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 3,
+      "obsolete": false
+    },
+    {
+      "numero": 5,
+      "texte": "Étape 4 - Vérifier l'espace de la boîte\nSi la boîte est pleine, archivez les messages. Attention : ne supprimez pas définitivement un message professionnel sans être sûr qu'il n'est plus utile.",
+      "source": "depannage_messagerie.docx",
+      "titre": "depannage messagerie",
+      "reference": "DEPANNAGE_MESSAGERIE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 4,
+      "obsolete": false
+    },
+    {
+      "numero": 6,
+      "texte": "Étape 5 - Redémarrer le client\nFermez puis rouvrez la messagerie et testez l'envoi d'un message à vous-même.\nEn cas d'échec\nSi le problème persiste, notez le message d'erreur exact et les étapes essayées, puis demandez à l'assistant d'ouvrir un ticket.",
+      "source": "depannage_messagerie.docx",
+      "titre": "depannage messagerie",
+      "reference": "DEPANNAGE_MESSAGERIE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 5,
+      "obsolete": false
+    }
+  ]
+}

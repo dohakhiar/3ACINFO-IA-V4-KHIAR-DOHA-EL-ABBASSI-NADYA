@@ -1,0 +1,41 @@
+{
+  "source": "depannage_vpn_windows_v1_obsolete.docx",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Connexion VPN sous Windows (ancienne version)\nRéférence : PROC-VPN-01\nVersion : 1.0\nStatut : Obsolète\nType : Dépannage\nCatégorie : VPN\nSystème : Windows 10",
+      "source": "depannage_vpn_windows_v1_obsolete.docx",
+      "titre": "depannage vpn windows v1 obsolete",
+      "reference": "DEPANNAGE_VPN_WINDOWS_V1_OBSOLETE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": null,
+      "obsolete": true
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Ouvrir l'ancien client\nLancez l'ancien client VPN ResolvIT Legacy.",
+      "source": "depannage_vpn_windows_v1_obsolete.docx",
+      "titre": "depannage vpn windows v1 obsolete",
+      "reference": "DEPANNAGE_VPN_WINDOWS_V1_OBSOLETE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 1,
+      "obsolete": true
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Saisir l'ancien serveur\nServeur : ancien-vpn.resolvit.example.",
+      "source": "depannage_vpn_windows_v1_obsolete.docx",
+      "titre": "depannage vpn windows v1 obsolete",
+      "reference": "DEPANNAGE_VPN_WINDOWS_V1_OBSOLETE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 2,
+      "obsolete": true
+    }
+  ]
+}

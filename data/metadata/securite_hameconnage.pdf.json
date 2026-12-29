@@ -1,0 +1,77 @@
+{
+  "source": "securite_hameconnage.pdf",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Conduite à tenir face à l'hameçonnage\nRéférence : PROC-SEC-01\nVersion : 1.0\nStatut : En vigueur\nType : Sécurité\nCatégorie : Hameçonnage\nSystème : Tous\nPortée\nLien suspect cliqué, pièce jointe douteuse ouverte ou identifiants saisis sur une page\ndouteuse.",
+      "source": "securite_hameconnage.pdf",
+      "titre": "securite hameconnage",
+      "reference": "SECURITE_HAMECONNAGE",
+      "format": "pdf",
+      "version": null,
+      "systeme": null,
+      "etape": null,
+      "obsolete": false
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Arrêter\nFermez la page. Ne saisissez plus rien et ne répondez pas au message.",
+      "source": "securite_hameconnage.pdf",
+      "titre": "securite hameconnage",
+      "reference": "SECURITE_HAMECONNAGE",
+      "format": "pdf",
+      "version": null,
+      "systeme": null,
+      "etape": 1,
+      "obsolete": false
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Changer le mot de passe\nSi vous avez saisi vos identifiants, changez immédiatement le mot de passe depuis le\nportail officiel, si possible depuis un autre appareil sûr. Changez-le aussi partout où il\nest réutilisé. Attention : ne communiquez ni l'ancien ni le nouveau.",
+      "source": "securite_hameconnage.pdf",
+      "titre": "securite hameconnage",
+      "reference": "SECURITE_HAMECONNAGE",
+      "format": "pdf",
+      "version": null,
+      "systeme": null,
+      "etape": 2,
+      "obsolete": false
+    },
+    {
+      "numero": 4,
+      "texte": "Étape 3 - Isoler si nécessaire\nSi un fichier a été ouvert ou exécuté, déconnectez le poste du réseau. Attention : ne\nl'éteignez pas et ne supprimez rien avant l'avis d'un technicien.",
+      "source": "securite_hameconnage.pdf",
+      "titre": "securite hameconnage",
+      "reference": "SECURITE_HAMECONNAGE",
+      "format": "pdf",
+      "version": null,
+      "systeme": null,
+      "etape": 3,
+      "obsolete": false
+    },
+    {
+      "numero": 5,
+      "texte": "Étape 4 - Signaler\nConservez le courriel et ouvrez un ticket de sécurité : heure, expéditeur, actions\neffectuées. Priorité élevée si des identifiants ont été saisis.",
+      "source": "securite_hameconnage.pdf",
+      "titre": "securite hameconnage",
+      "reference": "SECURITE_HAMECONNAGE",
+      "format": "pdf",
+      "version": null,
+      "systeme": null,
+      "etape": 4,
+      "obsolete": false
+    },
+    {
+      "numero": 6,
+      "texte": "Étape 5 - Surveiller\nSignalez toute connexion ou demande de validation multifacteur inattendue.\nN'approuvez jamais une demande que vous n'avez pas initiée.",
+      "source": "securite_hameconnage.pdf",
+      "titre": "securite hameconnage",
+      "reference": "SECURITE_HAMECONNAGE",
+      "format": "pdf",
+      "version": null,
+      "systeme": null,
+      "etape": 5,
+      "obsolete": false
+    }
+  ]
+}

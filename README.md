@@ -117,7 +117,42 @@ python -m unittest discover tests
 
 ### Création de l'index vectoriel
 
-À compléter.
+Les embeddings des fragments sont générés depuis `data/metadata/` avec :
+
+```bash
+python -m pip install -r ai/requirements-rag.txt
+python -m ai.embeddings
+```
+
+Les vecteurs JSON sont enregistrés dans `data/embeddings/`. Le modèle
+multilingue utilisé est `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
+
+La base vectorielle ChromaDB persistante est créée avec :
+
+```bash
+python -m ai.indexation
+```
+
+Les données sont enregistrées dans `data/chroma/`, avec la collection
+`resolvit_corpus`.
+
+La recherche sémantique peut être testée avec :
+
+```bash
+python -c "from ai.recherche import rechercher; print(rechercher('VPN ne se connecte plus', systeme='Windows 11', k=4))"
+```
+
+Le contexte envoyé au modèle peut être préparé avec :
+
+```bash
+python -c "from ai.contexte import preparer_contexte_recherche; print(preparer_contexte_recherche('VPN ne se connecte plus', systeme='Windows 11', k=4))"
+```
+
+Le pipeline coordonné est accessible depuis `ai.rag` :
+
+```bash
+python -c "from ai.rag import repondre_avec_contexte; print(repondre_avec_contexte('VPN ne se connecte plus', systeme='Windows 11', k=4))"
+```
 
 ## Lancement
 

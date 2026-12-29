@@ -1,0 +1,4 @@
+{
+  "source": "depannage_vpn_macos.docx",
+  "texte": "Dépannage VPN sous macOS\nRéférence : PROC-VPN-02\nVersion : 1.0\nStatut : En vigueur\nType : Dépannage\nCatégorie : VPN\nSystème : macOS\nÉtape 1 - Vérifier Internet\nOuvrez un site web public.\nÉtape 2 - Vérifier le profil\nDans Réglages Système > VPN, vérifiez le profil ResolvIT-VPN et le serveur vpn.resolvit.example.\nÉtape 3 - Vérifier la date et l'heure\nActivez le réglage automatique dans Réglages Système > Général > Date et heure.\nÉtape 4 - Redémarrer\nEnregistrez votre travail, redémarrez le Mac puis reconnectez-vous. Attention : après un échec d'authentification répété, arrêtez les essais pour éviter le verrouillage du compte.\nEn cas d'échec\nSi le problème persiste, notez le message d'erreur exact et les étapes essayées, puis demandez à l'assistant d'ouvrir un ticket."
+}
