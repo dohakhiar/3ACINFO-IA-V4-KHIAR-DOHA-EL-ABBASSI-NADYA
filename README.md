@@ -127,6 +127,15 @@ python -m ai.embeddings
 Les vecteurs JSON sont enregistrés dans `data/embeddings/`. Le modèle
 multilingue utilisé est `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
 
+La base vectorielle ChromaDB persistante est créée avec :
+
+```bash
+python -m ai.indexation
+```
+
+Les données sont enregistrées dans `data/chroma/`, avec la collection
+`resolvit_corpus`.
+
 ## Lancement
 
 1. Serveur MCP : à compléter
