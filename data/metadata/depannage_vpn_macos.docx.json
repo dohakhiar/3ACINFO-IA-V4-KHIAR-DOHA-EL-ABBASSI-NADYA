@@ -1,0 +1,65 @@
+{
+  "source": "depannage_vpn_macos.docx",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Dépannage VPN sous macOS\nRéférence : PROC-VPN-02\nVersion : 1.0\nStatut : En vigueur\nType : Dépannage\nCatégorie : VPN\nSystème : macOS",
+      "source": "depannage_vpn_macos.docx",
+      "titre": "depannage vpn macos",
+      "reference": "DEPANNAGE_VPN_MACOS",
+      "format": "docx",
+      "version": null,
+      "systeme": "macOS",
+      "etape": null,
+      "obsolete": false
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Vérifier Internet\nOuvrez un site web public.",
+      "source": "depannage_vpn_macos.docx",
+      "titre": "depannage vpn macos",
+      "reference": "DEPANNAGE_VPN_MACOS",
+      "format": "docx",
+      "version": null,
+      "systeme": "macOS",
+      "etape": 1,
+      "obsolete": false
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Vérifier le profil\nDans Réglages Système > VPN, vérifiez le profil ResolvIT-VPN et le serveur vpn.resolvit.example.",
+      "source": "depannage_vpn_macos.docx",
+      "titre": "depannage vpn macos",
+      "reference": "DEPANNAGE_VPN_MACOS",
+      "format": "docx",
+      "version": null,
+      "systeme": "macOS",
+      "etape": 2,
+      "obsolete": false
+    },
+    {
+      "numero": 4,
+      "texte": "Étape 3 - Vérifier la date et l'heure\nActivez le réglage automatique dans Réglages Système > Général > Date et heure.",
+      "source": "depannage_vpn_macos.docx",
+      "titre": "depannage vpn macos",
+      "reference": "DEPANNAGE_VPN_MACOS",
+      "format": "docx",
+      "version": null,
+      "systeme": "macOS",
+      "etape": 3,
+      "obsolete": false
+    },
+    {
+      "numero": 5,
+      "texte": "Étape 4 - Redémarrer\nEnregistrez votre travail, redémarrez le Mac puis reconnectez-vous. Attention : après un échec d'authentification répété, arrêtez les essais pour éviter le verrouillage du compte.\nEn cas d'échec\nSi le problème persiste, notez le message d'erreur exact et les étapes essayées, puis demandez à l'assistant d'ouvrir un ticket.",
+      "source": "depannage_vpn_macos.docx",
+      "titre": "depannage vpn macos",
+      "reference": "DEPANNAGE_VPN_MACOS",
+      "format": "docx",
+      "version": null,
+      "systeme": "macOS",
+      "etape": 4,
+      "obsolete": false
+    }
+  ]
+}

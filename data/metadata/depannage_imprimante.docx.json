@@ -1,0 +1,77 @@
+{
+  "source": "depannage_imprimante.docx",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Dépannage d'une imprimante réseau\nRéférence : PROC-IMP-01\nVersion : 1.0\nStatut : En vigueur\nType : Dépannage\nCatégorie : Imprimante\nSystème : Windows 10 et 11",
+      "source": "depannage_imprimante.docx",
+      "titre": "depannage imprimante",
+      "reference": "DEPANNAGE_IMPRIMANTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": null,
+      "obsolete": false
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Vérifier l'imprimante\nVérifiez qu'elle est allumée et lisez le message sur son écran. Vérifiez le papier et l'encre ou le toner.",
+      "source": "depannage_imprimante.docx",
+      "titre": "depannage imprimante",
+      "reference": "DEPANNAGE_IMPRIMANTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 1,
+      "obsolete": false
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Traiter un bourrage\nSuivez les indications affichées par l'imprimante. Attention : l'unité de fusion peut être brûlante, ne la touchez pas ; ne forcez pas sur une feuille coincée. En cas de doute, appelez un technicien.",
+      "source": "depannage_imprimante.docx",
+      "titre": "depannage imprimante",
+      "reference": "DEPANNAGE_IMPRIMANTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 2,
+      "obsolete": false
+    },
+    {
+      "numero": 4,
+      "texte": "Étape 3 - Vérifier l'imprimante choisie\nDans la fenêtre d'impression, sélectionnez la bonne imprimante.",
+      "source": "depannage_imprimante.docx",
+      "titre": "depannage imprimante",
+      "reference": "DEPANNAGE_IMPRIMANTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 3,
+      "obsolete": false
+    },
+    {
+      "numero": 5,
+      "texte": "Étape 4 - Vider la file d'attente\nOuvrez la file d'impression et annulez uniquement vos propres documents bloqués.",
+      "source": "depannage_imprimante.docx",
+      "titre": "depannage imprimante",
+      "reference": "DEPANNAGE_IMPRIMANTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 4,
+      "obsolete": false
+    },
+    {
+      "numero": 6,
+      "texte": "Étape 5 - Imprimer une page de test\nDepuis Paramètres > Bluetooth et appareils > Imprimantes et scanners (Windows 11), lancez une page de test.\nEn cas d'échec\nSi le problème persiste, notez le message d'erreur exact et les étapes essayées, puis demandez à l'assistant d'ouvrir un ticket.",
+      "source": "depannage_imprimante.docx",
+      "titre": "depannage imprimante",
+      "reference": "DEPANNAGE_IMPRIMANTE",
+      "format": "docx",
+      "version": null,
+      "systeme": "Windows 11",
+      "etape": 5,
+      "obsolete": false
+    }
+  ]
+}

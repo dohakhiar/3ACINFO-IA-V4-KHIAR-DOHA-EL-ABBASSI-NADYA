@@ -1,0 +1,77 @@
+{
+  "source": "installation_preparation_poste.docx",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Guide de préparation d'un poste\nRéférence : GUIDE-POSTE-01\nVersion : 1.0\nStatut : En vigueur\nType : Installation\nCatégorie : Poste de travail\nSystème : Windows 11",
+      "source": "installation_preparation_poste.docx",
+      "titre": "installation preparation poste",
+      "reference": "INSTALLATION_PREPARATION_POSTE",
+      "format": "docx",
+      "version": null,
+      "systeme": "Windows 11",
+      "etape": null,
+      "obsolete": false
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Identifier le poste\nVérifiez que l'équipement est enregistré dans le parc et attribué au bon utilisateur.",
+      "source": "installation_preparation_poste.docx",
+      "titre": "installation preparation poste",
+      "reference": "INSTALLATION_PREPARATION_POSTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 1,
+      "obsolete": false
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Mettre à jour\nLancez Windows Update. Attention : branchez le poste au secteur et ne l'éteignez pas pendant les mises à jour.",
+      "source": "installation_preparation_poste.docx",
+      "titre": "installation preparation poste",
+      "reference": "INSTALLATION_PREPARATION_POSTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 2,
+      "obsolete": false
+    },
+    {
+      "numero": 4,
+      "texte": "Étape 3 - Vérifier la sécurité\nVérifiez que l'antivirus et le pare-feu sont actifs. Ils doivent le rester.",
+      "source": "installation_preparation_poste.docx",
+      "titre": "installation preparation poste",
+      "reference": "INSTALLATION_PREPARATION_POSTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 3,
+      "obsolete": false
+    },
+    {
+      "numero": 5,
+      "texte": "Étape 4 - Configurer les accès\nConfigurez la messagerie et le VPN (PROC-VPN-01). L'utilisateur saisit lui-même son mot de passe.",
+      "source": "installation_preparation_poste.docx",
+      "titre": "installation preparation poste",
+      "reference": "INSTALLATION_PREPARATION_POSTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 4,
+      "obsolete": false
+    },
+    {
+      "numero": 6,
+      "texte": "Étape 5 - Installer les logiciels\nInstallez uniquement les logiciels de GUIDE-LOG-01.",
+      "source": "installation_preparation_poste.docx",
+      "titre": "installation preparation poste",
+      "reference": "INSTALLATION_PREPARATION_POSTE",
+      "format": "docx",
+      "version": null,
+      "systeme": null,
+      "etape": 5,
+      "obsolete": false
+    }
+  ]
+}
