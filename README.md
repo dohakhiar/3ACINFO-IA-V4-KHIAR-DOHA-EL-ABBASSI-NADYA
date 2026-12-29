@@ -136,6 +136,12 @@ python -m ai.indexation
 Les données sont enregistrées dans `data/chroma/`, avec la collection
 `resolvit_corpus`.
 
+La recherche sémantique peut être testée avec :
+
+```bash
+python -c "from ai.recherche import rechercher; print(rechercher('VPN ne se connecte plus', systeme='Windows 11', k=4))"
+```
+
 ## Lancement
 
 1. Serveur MCP : à compléter
