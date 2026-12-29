@@ -82,7 +82,7 @@ flowchart LR
 
 ### Prérequis
 
-À compléter (versions de Python et de Node.js).
+Python 3.10 ou plus récent, Node.js 22 ou plus récent.
 
 ### Étapes
 
@@ -91,7 +91,11 @@ git clone https://github.com/dohakhiar/3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA
 cd 3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA
 ```
 
-À compléter (installation des dépendances).
+```bash
+python -m pip install -r backend/requirements.txt
+cd frontend
+npm install
+```
 
 ### Variables d'environnement
 
@@ -99,7 +103,17 @@ Copier `.env.example` vers `.env`, puis renseigner les valeurs. Le fichier `.env
 
 ### Initialisation de la base
 
-À compléter.
+```bash
+python data/init_db.py
+```
+
+Aucune dépendance n'est nécessaire pour cette étape. Le script crée `resolvit.db` avec le jeu de démonstration. Pour repartir de zéro, ajouter `--reset`. Le schéma est décrit dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md).
+
+Tests de la base :
+
+```bash
+python -m unittest discover tests
+```
 
 ### Création de l'index vectoriel
 
@@ -108,16 +122,18 @@ Copier `.env.example` vers `.env`, puis renseigner les valeurs. Le fichier `.env
 ## Lancement
 
 1. Serveur MCP : à compléter
-2. Backend : à compléter
-3. Frontend : à compléter
+2. Backend, depuis la racine : `python -m uvicorn backend.main:app --reload` (API : http://127.0.0.1:8000/docs)
+3. Frontend, depuis `frontend/` : `npm run dev` (http://localhost:5173)
 
 ### Comptes de démonstration (fictifs)
 
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
-| Utilisateur | À compléter | À compléter |
-| Technicien | À compléter | À compléter |
-| Administrateur du support | À compléter | À compléter |
+| Utilisateur | `imane.tazi@resolvit.example` | `Demo2026!` |
+| Utilisateur | `reda.alaoui@resolvit.example` | `Demo2026!` |
+| Utilisateur | `lina.berrada@resolvit.example` | `Demo2026!` |
+| Technicien | `hamza.rami@resolvit.example` | `Demo2026!` |
+| Administrateur du support | `samir.zerouali@resolvit.example` | `Demo2026!` |
 
 ## Liens
 
