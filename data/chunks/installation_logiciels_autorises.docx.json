@@ -1,0 +1,21 @@
+{
+  "source": "installation_logiciels_autorises.docx",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "Installation des logiciels autorisés\nRéférence : GUIDE-LOG-01\nVersion : 1.0\nStatut : En vigueur\nType : Installation\nCatégorie : Logiciels\nSystème : Windows 10 et 11\nLogiciels autorisés (liste fictive)\nSuite bureautique, client de messagerie, navigateur maintenu à jour, lecteur PDF, outil de visioconférence, client VPN, antivirus de l'organisation."
+    },
+    {
+      "numero": 2,
+      "texte": "Étape 1 - Vérifier l'autorisation\nLe logiciel doit figurer dans la liste. Sinon, ouvrez un ticket de demande."
+    },
+    {
+      "numero": 3,
+      "texte": "Étape 2 - Utiliser la source officielle\nInstallez depuis le portail logiciel de l'organisation. Attention : n'installez jamais un fichier reçu par courriel ou téléchargé d'un site inconnu."
+    },
+    {
+      "numero": 4,
+      "texte": "Étape 3 - Droits administrateur\nSi des droits sont demandés, contactez le support. Ne contournez pas cette protection."
+    }
+  ]
+}

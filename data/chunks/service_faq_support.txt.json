@@ -1,0 +1,9 @@
+{
+  "source": "service_faq_support.txt",
+  "fragments": [
+    {
+      "numero": 1,
+      "texte": "FAQ du support\n\nRéférence : FAQ-01\nVersion : 1.0\nStatut : En vigueur\nType : Service\nCatégorie : Support\nSystème : Tous\n\nComment suivre mon ticket ?\nDepuis la page des tickets ou en donnant son numéro à l'assistant.\n\nPuis-je rouvrir un ticket ?\nOui, pendant 7 jours après la clôture, si la panne réapparaît.\n\nLe support demande-t-il mon mot de passe ?\nNon, jamais.\n\nQue faire si aucune procédure ne correspond ?\nOuvrez un ticket en décrivant les symptômes. Ne tentez pas de manipulation non documentée."
+    }
+  ]
+}
