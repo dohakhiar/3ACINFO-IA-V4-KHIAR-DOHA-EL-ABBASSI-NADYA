@@ -232,6 +232,28 @@ BEGIN
     SELECT RAISE(ABORT, 'Équipement non attribué au demandeur');
 END;
 
+-- Un ticket clôturé ne peut être rouvert que pendant le délai prévu.
+CREATE TRIGGER verifier_delai_reouverture
+BEFORE UPDATE OF statut ON tickets
+WHEN OLD.statut = 'cloture' AND NEW.statut = 'rouvert'
+ AND julianday('now') - julianday(OLD.date_cloture)
+     > (SELECT CAST(valeur AS REAL) FROM parametres WHERE cle = 'delai_reouverture_jours')
+BEGIN
+    SELECT RAISE(ABORT, 'Délai de réouverture dépassé');
+END;
+
+-- Les dates de résolution et de clôture suivent le statut.
+CREATE TRIGGER dater_statut
+AFTER UPDATE OF statut ON tickets
+WHEN NEW.statut <> OLD.statut
+BEGIN
+    UPDATE tickets SET
+        date_resolution = CASE WHEN NEW.statut IN ('resolu', 'cloture')
+                               THEN COALESCE(OLD.date_resolution, datetime('now')) END,
+        date_cloture = CASE WHEN NEW.statut = 'cloture' THEN datetime('now') END
+    WHERE id = NEW.id;
+END;
+
 -- État de chaque service sur chaque site, déduit des incidents en cours.
 CREATE VIEW etat_services AS
 SELECT s.id AS service_id, s.nom AS service, si.id AS site_id, si.nom AS site,

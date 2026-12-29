@@ -82,7 +82,7 @@ flowchart LR
 
 ### Prérequis
 
-À compléter (versions de Python et de Node.js).
+Python 3.10 ou plus récent, Node.js 22 ou plus récent.
 
 ### Étapes
 
@@ -91,7 +91,11 @@ git clone https://github.com/dohakhiar/3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA
 cd 3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA
 ```
 
-À compléter (installation des dépendances).
+```bash
+python -m pip install -r backend/requirements.txt
+cd frontend
+npm install
+```
 
 ### Variables d'environnement
 
@@ -118,8 +122,8 @@ python -m unittest discover tests
 ## Lancement
 
 1. Serveur MCP : à compléter
-2. Backend : à compléter
-3. Frontend : à compléter
+2. Backend, depuis la racine : `python -m uvicorn backend.main:app --reload` (API : http://127.0.0.1:8000/docs)
+3. Frontend, depuis `frontend/` : `npm run dev` (http://localhost:5173)
 
 ### Comptes de démonstration (fictifs)
 

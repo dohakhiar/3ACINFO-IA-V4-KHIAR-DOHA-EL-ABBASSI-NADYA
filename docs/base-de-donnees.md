@@ -36,7 +36,8 @@ erDiagram
 - **Incident et ticket sont séparés.** Un incident (`PAN-204`) est la panne d'un service ; un ticket (`INC-1042`) est la demande d'une personne. Plusieurs tickets peuvent être rattachés au même incident, ce qui évite les doublons.
 - **L'état d'un service n'est pas stocké.** La vue `etat_services` le déduit des incidents en cours, il ne peut donc pas les contredire.
 - **Les numéros sont calculés à partir de l'identifiant.** Il ne peut pas y avoir deux tickets avec le même numéro.
-- **Deux règles sont protégées dans la base**, pour s'appliquer aussi bien à l'API qu'au serveur MCP : les transitions de statut autorisées, et l'obligation que l'équipement soit partagé ou attribué au demandeur.
+- **Trois règles sont protégées dans la base**, pour s'appliquer aussi bien à l'API qu'au serveur MCP : les transitions de statut autorisées, le délai de réouverture, et l'obligation que l'équipement soit partagé ou attribué au demandeur.
+- **Les dates de résolution et de clôture sont remplies automatiquement** quand le statut change.
 
 ## Priorité
 
@@ -59,7 +60,7 @@ Impact, urgence et criticité du service sont notés de 1 à 3, puis additionné
 | Clôturé | Rouvert |
 | Rouvert | En cours, Résolu, Clôturé |
 
-Un ticket clôturé peut être rouvert pendant 7 jours (`parametres.delai_reouverture_jours`). Ce délai est à contrôler dans le code.
+Un ticket clôturé peut être rouvert pendant 7 jours (`parametres.delai_reouverture_jours`). Au-delà, la base refuse le changement.
 
 ## À respecter dans le code
 

@@ -80,6 +80,17 @@ class TestBase(unittest.TestCase):
         with self.assertRaisesRegex(sqlite3.IntegrityError, "Transition"):
             self.cx.execute("UPDATE tickets SET statut = 'en_cours' WHERE numero = 'INC-1021'")
 
+    def test_delai_de_reouverture(self):
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "Délai"):
+            self.cx.execute("UPDATE tickets SET statut = 'rouvert' WHERE numero = 'INC-1021'")
+
+    def test_dates_suivent_le_statut(self):
+        lire = "SELECT date_resolution IS NOT NULL, date_cloture IS NOT NULL FROM tickets WHERE numero = ?"
+        self.cx.execute("UPDATE tickets SET statut = 'cloture' WHERE numero = 'INC-1038'")
+        self.assertEqual(self.lire(lire, "INC-1038"), [(1, 1)])
+        self.cx.execute("UPDATE tickets SET statut = 'rouvert' WHERE numero = 'INC-1042'")
+        self.assertEqual(self.lire(lire, "INC-1042"), [(0, 0)])
+
     def test_equipement_attribue_ou_partage(self):
         self.assertEqual(self.nouveau_ticket("Imane", "PC-001"), ("INC-1046", "ouvert"))
         self.assertEqual(self.nouveau_ticket("Imane", "IMP-002"), ("INC-1047", "ouvert"))
