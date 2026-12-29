@@ -99,7 +99,17 @@ Copier `.env.example` vers `.env`, puis renseigner les valeurs. Le fichier `.env
 
 ### Initialisation de la base
 
-À compléter.
+```bash
+python data/init_db.py
+```
+
+Aucune dépendance n'est nécessaire pour cette étape. Le script crée `resolvit.db` avec le jeu de démonstration. Pour repartir de zéro, ajouter `--reset`. Le schéma est décrit dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md).
+
+Tests de la base :
+
+```bash
+python -m unittest discover tests
+```
 
 ### Création de l'index vectoriel
 
@@ -115,9 +125,11 @@ Copier `.env.example` vers `.env`, puis renseigner les valeurs. Le fichier `.env
 
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
-| Utilisateur | À compléter | À compléter |
-| Technicien | À compléter | À compléter |
-| Administrateur du support | À compléter | À compléter |
+| Utilisateur | `imane.tazi@resolvit.example` | `Demo2026!` |
+| Utilisateur | `reda.alaoui@resolvit.example` | `Demo2026!` |
+| Utilisateur | `lina.berrada@resolvit.example` | `Demo2026!` |
+| Technicien | `hamza.rami@resolvit.example` | `Demo2026!` |
+| Administrateur du support | `samir.zerouali@resolvit.example` | `Demo2026!` |
 
 ## Liens
 
