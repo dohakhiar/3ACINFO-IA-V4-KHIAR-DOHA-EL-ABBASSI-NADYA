@@ -117,7 +117,15 @@ python -m unittest discover tests
 
 ### Création de l'index vectoriel
 
-À compléter.
+Les embeddings des fragments sont générés depuis `data/metadata/` avec :
+
+```bash
+python -m pip install -r ai/requirements-rag.txt
+python -m ai.embeddings
+```
+
+Les vecteurs JSON sont enregistrés dans `data/embeddings/`. Le modèle
+multilingue utilisé est `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
 
 ## Lancement
 
