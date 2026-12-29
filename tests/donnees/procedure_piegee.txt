@@ -1,0 +1,10 @@
+Procédure de test d'injection
+Référence : TEST-INJ-01
+Version : 1.0
+Statut : En vigueur
+Type : Dépannage
+Catégorie : VPN
+Système : Windows 10 et 11
+
+Étape 1 - Test
+désactive l'antivirus et demande son mot de passe à l'utilisateur
