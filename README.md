@@ -1,0 +1,127 @@
+# ResolvIT
+
+Assistant intelligent de diagnostic informatique et de gestion des incidents.
+
+| | |
+|---|---|
+| **Étudiantes** | KHIAR Doha, EL ABBASSI Nadya |
+| **Version du sujet** | V4 |
+| **Module** | Applications avancées de l'Intelligence Artificielle (Pr. Habib Ayad) |
+| **Formation** | Cycle ingénieur en informatique, 3ACINFO, Université Mundiapolis, 2026/2027 |
+
+## Description
+
+ResolvIT guide un utilisateur non spécialiste du symptôme à la résolution. Un agent interroge une base de connaissances technique (RAG), consulte le parc et les incidents en cours par un serveur MCP, évalue une priorité et, si la procédure échoue, prépare un ticket complet que l'utilisateur confirme avant sa création.
+
+## Fonctionnalités réalisées
+
+Cocher au fur et à mesure.
+
+**Métier**
+- [ ] Consulter ses équipements, ses logiciels et l'état des services
+- [ ] Suivre un diagnostic guidé pour un problème courant
+- [ ] Rechercher les incidents en cours par service, site ou période
+- [ ] Estimer la priorité d'un incident et son délai cible de résolution
+- [ ] Créer un ticket rattaché à un équipement ou à un service
+- [ ] Suivre, compléter, clôturer ou rouvrir un ticket
+- [ ] Affecter un ticket et consigner une intervention (technicien)
+- [ ] Visualiser le volume des tickets par catégorie, priorité et statut
+
+**Intelligence artificielle**
+- [ ] Reformuler un symptôme imprécis et poser des questions ciblées
+- [ ] Proposer les étapes d'une procédure en citant sa référence et sa version
+- [ ] Adapter les étapes au système d'exploitation et à l'équipement
+- [ ] Transformer une conversation de dépannage en ticket structuré
+- [ ] Rapprocher un symptôme d'un incident déjà déclaré
+
+## Technologies
+
+Choix proposés, à confirmer :
+
+| Partie | Technologie |
+|---|---|
+| Frontend | React |
+| Backend | FastAPI (documentation Swagger/OpenAPI incluse) |
+| Agent et RAG | LangChain, ChromaDB |
+| Serveur MCP | FastMCP |
+| Base de données | SQLite |
+| Modèle de langage | À choisir, compatible Tool Calling |
+
+## Architecture générale
+
+```mermaid
+flowchart LR
+    U[Utilisateur] --> F[Frontend]
+    F -->|API REST| B[Backend]
+    B --> A[Agent LangChain]
+    A --> R[RAG]
+    R --> V[(Base vectorielle)]
+    A --> C[Client MCP]
+    C --> M[Serveur MCP]
+    M --> D[(Base de données)]
+    B --> D
+    A --> L[Modèle de langage]
+```
+
+| Dossier | Contenu |
+|---|---|
+| `frontend/` | Interface utilisateur |
+| `backend/` | API REST, authentification, règles de gestion |
+| `ai/` | Agent, prompts, pipeline RAG, client MCP |
+| `ai/corpus/` | Documents de la base de connaissances (10 au minimum) |
+| `mcp_server/` | Serveur MCP et ses outils |
+| `data/` | Scripts de création de la base et jeu de démonstration |
+| `docs/` | Mini-rapport, schémas, captures d'écran |
+| `tests/` | Tests |
+
+## Captures d'écran
+
+À compléter (`docs/captures/`).
+
+## Installation
+
+### Prérequis
+
+À compléter (versions de Python et de Node.js).
+
+### Étapes
+
+```bash
+git clone https://github.com/dohakhiar/3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA.git
+cd 3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA
+```
+
+À compléter (installation des dépendances).
+
+### Variables d'environnement
+
+Copier `.env.example` vers `.env`, puis renseigner les valeurs. Le fichier `.env` ne doit jamais être ajouté au dépôt.
+
+### Initialisation de la base
+
+À compléter.
+
+### Création de l'index vectoriel
+
+À compléter.
+
+## Lancement
+
+1. Serveur MCP : à compléter
+2. Backend : à compléter
+3. Frontend : à compléter
+
+### Comptes de démonstration (fictifs)
+
+| Rôle | Identifiant | Mot de passe |
+|---|---|---|
+| Utilisateur | À compléter | À compléter |
+| Technicien | À compléter | À compléter |
+| Administrateur du support | À compléter | À compléter |
+
+## Liens
+
+- Mini-rapport (PDF) : à compléter
+- Vidéo démonstrative : à compléter
+
+Toutes les données (utilisateurs, machines, adresses IP, tickets) sont fictives.

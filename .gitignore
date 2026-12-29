@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Donnees generees (recreees par les scripts)
+*.db
+*.sqlite3
+chroma_db/
+
+# Journaux, editeurs, systeme
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
