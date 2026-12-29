@@ -1,0 +1,17 @@
+Guide de sauvegarde
+
+Référence : GUIDE-SAUV-01
+Version : 1.0
+Statut : En vigueur
+Type : Service
+Catégorie : Sauvegarde
+Système : Windows 10 et 11
+
+Étape 1 - Choisir l'emplacement
+Enregistrez les fichiers professionnels sur l'espace de stockage de l'organisation.
+
+Étape 2 - Vérifier la synchronisation
+Vérifiez que la synchronisation est terminée avant d'éteindre le poste.
+
+Étape 3 - Restaurer
+Utilisez l'historique des versions. Attention : vérifiez la date de la version avant de remplacer le fichier actuel ; gardez-en d'abord une copie.

@@ -1,0 +1,20 @@
+FAQ du support
+
+Référence : FAQ-01
+Version : 1.0
+Statut : En vigueur
+Type : Service
+Catégorie : Support
+Système : Tous
+
+Comment suivre mon ticket ?
+Depuis la page des tickets ou en donnant son numéro à l'assistant.
+
+Puis-je rouvrir un ticket ?
+Oui, pendant 7 jours après la clôture, si la panne réapparaît.
+
+Le support demande-t-il mon mot de passe ?
+Non, jamais.
+
+Que faire si aucune procédure ne correspond ?
+Ouvrez un ticket en décrivant les symptômes. Ne tentez pas de manipulation non documentée.
