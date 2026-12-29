@@ -1,0 +1,4 @@
+{
+  "source": "service_priorite_delais.txt",
+  "texte": "Matrice de priorité et délais de traitement\n\nRéférence : SRV-PRIO-01\nVersion : 1.0\nStatut : En vigueur\nType : Service\nCatégorie : Gestion des incidents\nSystème : Tous\n\nDélais cibles de résolution\nCritique : 4 heures.\nHaute : 8 heures.\nMoyenne : 24 heures.\nBasse : 72 heures.\n\nCritères\nImpact : nombre de personnes touchées. Urgence : délai avant blocage de l'activité. Criticité : importance du service.\n\nExemples\nService essentiel arrêté pour de nombreuses personnes : Critique. Équipe bloquée ou compte compromis : Haute. Un utilisateur gêné sans solution de contournement : Moyenne. Demande ou gêne mineure : Basse.\n\nCalcul\nLa priorité officielle est calculée par le système à partir de la matrice enregistrée en base.\n\nRéouverture\nUn ticket clôturé peut être rouvert pendant 7 jours si la même panne réapparaît, après confirmation de l'utilisateur. Au-delà, un nouveau ticket est créé."
+}

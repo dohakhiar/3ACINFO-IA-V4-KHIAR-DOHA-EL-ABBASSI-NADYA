@@ -1,0 +1,4 @@
+{
+  "source": "service_sauvegarde.txt",
+  "texte": "Guide de sauvegarde\n\nRéférence : GUIDE-SAUV-01\nVersion : 1.0\nStatut : En vigueur\nType : Service\nCatégorie : Sauvegarde\nSystème : Windows 10 et 11\n\nÉtape 1 - Choisir l'emplacement\nEnregistrez les fichiers professionnels sur l'espace de stockage de l'organisation.\n\nÉtape 2 - Vérifier la synchronisation\nVérifiez que la synchronisation est terminée avant d'éteindre le poste.\n\nÉtape 3 - Restaurer\nUtilisez l'historique des versions. Attention : vérifiez la date de la version avant de remplacer le fichier actuel ; gardez-en d'abord une copie."
+}
