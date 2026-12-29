@@ -32,7 +32,9 @@ Résultat : une liste, du passage le plus pertinent au moins pertinent. **Liste 
 
 Valeurs de `systeme` : `Windows 11`, `macOS`, `Ubuntu 24.04`, `Android`.
 
-Version provisoire : quelques passages fixes sur le VPN, la réouverture et l'hameçonnage.
+Le RAG réel utilise la recherche sémantique ChromaDB, filtre les documents
+obsolètes, adapte les résultats au système demandé et retourne une liste vide
+si aucun passage n'est suffisamment proche de la question.
 
 ## 2. Utilisateur connecté (Nadya, utilisé par Doha)
 

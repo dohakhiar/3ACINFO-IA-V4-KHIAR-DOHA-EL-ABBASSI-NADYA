@@ -19,7 +19,7 @@ class CollectionFactice:
     def query(self, query_embeddings, n_results, include):
         assert query_embeddings == [[0.1, 0.2]]
         assert n_results == 4
-        assert include == ["documents", "metadatas"]
+        assert include == ["documents", "metadatas", "distances"]
         return {
             "documents": [[
                 "Ancienne procédure",
@@ -52,6 +52,7 @@ class CollectionFactice:
                     "systeme": "Windows 11",
                 },
             ]],
+            "distances": [[0.20, 0.25, 0.30, 0.35]],
         }
 
 

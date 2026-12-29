@@ -5,6 +5,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 COLLECTION_PAR_DEFAUT = "resolvit_corpus"
 MODELE_PAR_DEFAUT = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+SEUIL_DISTANCE_COSINUS = 0.55
 
 
 def charger_encodeur(nom_modele=MODELE_PAR_DEFAUT):
@@ -77,13 +78,20 @@ def rechercher_semantique(
     resultat = collection.query(
         query_embeddings=[vecteur],
         n_results=nombre,
-        include=["documents", "metadatas"],
+        include=["documents", "metadatas", "distances"],
     )
     documents = resultat["documents"][0]
     metadonnees = resultat["metadatas"][0]
+    distances = resultat["distances"][0]
 
     passages = []
-    for document, metadonnee in zip(documents, metadonnees):
+    for document, metadonnee, distance in zip(
+        documents,
+        metadonnees,
+        distances,
+    ):
+        if distance > SEUIL_DISTANCE_COSINUS:
+            break
         if metadonnee.get("obsolete") is True:
             continue
         if systeme is not None and metadonnee.get("systeme") not in (None, systeme):

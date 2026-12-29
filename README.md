@@ -148,6 +148,12 @@ Le contexte envoyé au modèle peut être préparé avec :
 python -c "from ai.contexte import preparer_contexte_recherche; print(preparer_contexte_recherche('VPN ne se connecte plus', systeme='Windows 11', k=4))"
 ```
 
+Le pipeline coordonné est accessible depuis `ai.rag` :
+
+```bash
+python -c "from ai.rag import repondre_avec_contexte; print(repondre_avec_contexte('VPN ne se connecte plus', systeme='Windows 11', k=4))"
+```
+
 ## Lancement
 
 1. Serveur MCP : à compléter
