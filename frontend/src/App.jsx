@@ -6,6 +6,7 @@ import Structure from './composants/Structure.jsx'
 import Assistant from './pages/Assistant.jsx'
 import Connexion from './pages/Connexion.jsx'
 import Documents from './pages/Documents.jsx'
+import Journal from './pages/Journal.jsx'
 import TableauDeBord from './pages/TableauDeBord.jsx'
 import Technicien from './pages/Technicien.jsx'
 import Tickets from './pages/Tickets.jsx'
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="/assistant" element={<Assistant />} />
         {support && <Route path="/technicien" element={<Technicien utilisateur={utilisateur} />} />}
         {support && <Route path="/documents" element={<Documents utilisateur={utilisateur} />} />}
+        {utilisateur.role === 'administrateur' && <Route path="/journal" element={<Journal />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Structure>

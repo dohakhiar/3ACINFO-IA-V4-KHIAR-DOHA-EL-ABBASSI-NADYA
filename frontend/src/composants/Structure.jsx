@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Echeance, Etiquette, useDonnees, Vide } from '../commun.jsx'
 import Icone from './Icone.jsx'
 
-// Menu : [titre du groupe, [[adresse, libellé, icône], …], réservé au support]
+// Menu : [titre du groupe, [[adresse, libellé, icône], …], rôles autorisés si le groupe est réservé]
 const MENU = [
   ['', [['/', 'Tableau de bord', 'tableau'], ['/assistant', 'Assistant', 'assistant']]],
   ['Suivi', [
@@ -14,7 +14,8 @@ const MENU = [
   ['Support', [
     ['/technicien', 'Espace technicien', 'technicien'],
     ['/documents', 'Documents', 'document'],
-  ], true],
+  ], ['technicien', 'administrateur']],
+  ['Administration', [['/journal', 'Journal de l’agent', 'journal']], ['administrateur']],
 ]
 
 const ROLES = { utilisateur: 'Utilisateur', technicien: 'Technicien', administrateur: 'Administrateur' }
@@ -68,7 +69,7 @@ function Menu({ utilisateur, lieu, incidents }) {
     <>
       < Link to="/" className="marque"><img src="/logo.png" alt="" />ResolvIT</Link>
       <nav aria-label="Navigation principale">
-        {MENU.filter(([, , support]) => !support || utilisateur.role !== 'utilisateur').map(([groupe, liens]) => (
+        {MENU.filter(([, , roles]) => !roles || roles.includes(utilisateur.role)).map(([groupe, liens]) => (
           <div key={groupe}>
             {groupe && <h2>{groupe}</h2>}
             <ul>
