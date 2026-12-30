@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { appeler } from './api.js'
 import { Message } from './commun.jsx'
 import Structure from './composants/Structure.jsx'
+import Administration from './pages/Administration.jsx'
 import Assistant from './pages/Assistant.jsx'
 import Connexion from './pages/Connexion.jsx'
 import Documents from './pages/Documents.jsx'
@@ -78,6 +79,7 @@ export default function App() {
         {support && <Route path="/technicien" element={<Technicien utilisateur={utilisateur} />} />}
         {support && <Route path="/documents" element={<Documents utilisateur={utilisateur} />} />}
         {utilisateur.role === 'administrateur' && <Route path="/journal" element={<Journal />} />}
+        {utilisateur.role === 'administrateur' && <Route path="/administration" element={<Administration />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Structure>

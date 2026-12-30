@@ -15,7 +15,10 @@ const MENU = [
     ['/technicien', 'Espace technicien', 'technicien'],
     ['/documents', 'Documents', 'document'],
   ], ['technicien', 'administrateur']],
-  ['Administration', [['/journal', 'Journal de l’agent', 'journal']], ['administrateur']],
+  ['Administration', [
+    ['/administration', 'Comptes et parc', 'reglages'],
+    ['/journal', 'Journal de l’agent', 'journal'],
+  ], ['administrateur']],
 ]
 
 const ROLES = { utilisateur: 'Utilisateur', technicien: 'Technicien', administrateur: 'Administrateur' }
