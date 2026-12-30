@@ -95,7 +95,7 @@ export default function App() {
           <Route path="/" element={<TableauDeBord utilisateur={utilisateur} />} />
           <Route path="/tickets" element={<Tickets utilisateur={utilisateur} />} />
           <Route path="/assistant" element={<Assistant />} />
-          {support && <Route path="/technicien" element={<Technicien />} />}
+          {support && <Route path="/technicien" element={<Technicien utilisateur={utilisateur} />} />}
           {support && <Route path="/documents" element={<Documents />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

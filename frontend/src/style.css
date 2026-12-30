@@ -302,3 +302,65 @@ button.lien[aria-current='true'] {
 .fil small {
   display: block;
 }
+
+/* Espace technicien */
+.bloc {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bord);
+}
+
+.bloc + .actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bord);
+}
+
+.ajustement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.ajustement .champ {
+  flex: 1 1 9rem;
+}
+
+.volumes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.volume {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.volume caption {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.volume th {
+  width: 6.5rem;
+  font-weight: normal;
+  text-align: left;
+}
+
+.volume th,
+.volume td {
+  padding: 0.25rem 0;
+}
+
+.volume td:last-child {
+  width: 2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.barre div {
+  height: 0.75rem;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: var(--accent);
+}
