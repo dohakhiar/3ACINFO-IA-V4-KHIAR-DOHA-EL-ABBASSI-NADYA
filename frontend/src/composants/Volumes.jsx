@@ -1,15 +1,16 @@
+import { Panneau } from '../commun.jsx'
+
 // Volume des tickets : un tableau par critère, avec une barre et le nombre exact.
 export default function Volumes({ statistiques }) {
   const { total, par_statut, par_priorite, par_categorie } = statistiques
   return (
-    <section className="carte espace">
-      <h2>Volume des tickets ({total})</h2>
+    <Panneau titre="Volume des tickets" nombre={total} className="espace">
       <div className="grille volumes">
         <Volume titre="Par statut" lignes={par_statut} />
         <Volume titre="Par priorité" lignes={par_priorite} />
         <Volume titre="Par catégorie" lignes={par_categorie} />
       </div>
-    </section>
+    </Panneau>
   )
 }
 
