@@ -3,7 +3,7 @@
   "fragments": [
     {
       "numero": 1,
-      "texte": "Dépannage de la messagerie\nRéférence : PROC-MSG-01\nVersion : 1.0\nStatut : En vigueur\nType : Dépannage\nCatégorie : Messagerie\nSystème : Windows 10 et 11"
+      "texte": "Dépannage de la messagerie\nRéférence : PROC-MSG-01\nVersion : 1.0\nStatut : En vigueur\nType : Dépannage\nCatégorie : Messagerie\nSystème : Windows 10 et 11\nProblèmes concernés\nLes courriels (mails) n'arrivent pas dans la boîte de réception, un message ne part pas, ou la messagerie ne s'ouvre pas."
     },
     {
       "numero": 2,

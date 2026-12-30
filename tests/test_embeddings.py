@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ai.embeddings import generer_embeddings
+from ai.embeddings import generer_embeddings, texte_a_encoder
 
 
 class EncodeurFactice:
@@ -15,6 +15,16 @@ class EncodeurFactice:
 
 
 class TestEmbeddings(unittest.TestCase):
+    def test_texte_encode_avec_le_sujet_et_sans_entete(self):
+        document = {"titre": "Hameçonnage", "categorie": "Sécurité"}
+        premier = {**document, "texte": "Hameçonnage\nRéférence : A-01\nVersion : 1.0\nPortée\nLien suspect"}
+        etape = {**document, "texte": "Étape 1 - Arrêter\nFermez la page."}
+        self.assertEqual(texte_a_encoder(premier), "Hameçonnage - Sécurité\nPortée\nLien suspect")
+        self.assertEqual(
+            texte_a_encoder(etape),
+            "Hameçonnage - Sécurité\nÉtape 1 - Arrêter\nFermez la page.",
+        )
+
     def test_genere_un_embedding_par_fragment(self):
         with tempfile.TemporaryDirectory() as temporaire:
             racine = Path(temporaire)

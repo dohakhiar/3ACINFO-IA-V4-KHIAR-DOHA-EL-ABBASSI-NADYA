@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from ai.metadonnees import LIGNE_CHAMP
+
 RACINE = Path(__file__).resolve().parent.parent
 MODELE_PAR_DEFAUT = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
@@ -17,6 +19,23 @@ def charger_modele(nom_modele=MODELE_PAR_DEFAUT):
             "python -m pip install -r ai/requirements-rag.txt"
         ) from erreur
     return SentenceTransformer(nom_modele)
+
+
+def texte_a_encoder(fragment):
+    """Prépare le texte vectorisé : titre et catégorie du document, puis contenu.
+
+    Chaque étape garde ainsi le sujet de sa procédure, et les lignes de l'en-tête
+    (Référence, Version, Statut...) ne brouillent pas la recherche. Le texte
+    affiché à l'utilisateur, lui, n'est pas modifié.
+    """
+    titre = fragment.get("titre")
+    lignes = [ligne.strip() for ligne in fragment["texte"].splitlines() if ligne.strip()]
+    if lignes and lignes[0] == titre:
+        lignes.pop(0)
+        while lignes and LIGNE_CHAMP.match(lignes[0]):
+            lignes.pop(0)
+    sujet = " - ".join(v for v in (titre, fragment.get("categorie")) if v)
+    return "\n".join(([sujet] if sujet else []) + lignes)
 
 
 def generer_embeddings(
@@ -38,7 +57,7 @@ def generer_embeddings(
     for fichier in fichiers:
         contenu = json.loads(fichier.read_text(encoding="utf-8"))
         fragments = contenu["fragments"]
-        textes = [fragment["texte"] for fragment in fragments]
+        textes = [texte_a_encoder(fragment) for fragment in fragments]
         vecteurs = encodeur.encode(textes, convert_to_numpy=True)
         if len(vecteurs) != len(fragments):
             raise RuntimeError(

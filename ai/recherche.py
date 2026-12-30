@@ -1,5 +1,6 @@
 """Recherche sémantique dans la base vectorielle ChromaDB."""
 
+from functools import lru_cache
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -8,8 +9,9 @@ MODELE_PAR_DEFAUT = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 SEUIL_DISTANCE_COSINUS = 0.55
 
 
+@lru_cache(maxsize=1)
 def charger_encodeur(nom_modele=MODELE_PAR_DEFAUT):
-    """Charge le modèle SentenceTransformer utilisé pour les embeddings."""
+    """Charge le modèle d'embeddings une seule fois, puis le réutilise."""
     try:
         from sentence_transformers import SentenceTransformer
     except ImportError as erreur:
