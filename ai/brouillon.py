@@ -1,10 +1,13 @@
-"""Brouillon de ticket : son format, et l'outil qui le prépare à partir de la conversation."""
+"""Brouillon de ticket : son format, l'outil qui le prépare et l'enchaînement vers l'enregistrement."""
 
 import json
 import logging
+import uuid
 from typing import Literal
 
+from langchain.agents.middleware import wrap_model_call
 from langchain.tools import ToolRuntime
+from langchain_core.messages import AIMessage
 from langchain_core.tools import StructuredTool, ToolException
 from pydantic import BaseModel, Field
 
@@ -24,6 +27,8 @@ class BrouillonTicket(BaseModel):
     equipement: str | None = Field(description="Code de l'équipement, par exemple PC-001, ou null")
     impact: Literal[1, 2, 3] = Field(description="1 = une personne, 2 = une équipe, 3 = tout un site")
     urgence: Literal[1, 2, 3] = Field(description="1 = peut attendre, 2 = travail gêné, 3 = travail bloqué")
+    incident: str | None = Field(default=None, description="Numéro PAN de la panne, seulement si l'utilisateur veut "
+                                                           "y rattacher son ticket, sinon null")
 
 
 def outil_brouillon(profil, modele):
@@ -32,7 +37,7 @@ def outil_brouillon(profil, modele):
 
     async def preparer_ticket(runtime: ToolRuntime[Profil]):
         """Prépare le brouillon d'un nouveau ticket à partir de la conversation.
-        À utiliser toujours avant enregistrer_ticket avec l'opération creer. N'enregistre rien."""
+        À utiliser pour tout nouveau ticket. L'application demande ensuite la confirmation."""
         try:
             brouillon = await chaine.ainvoke({
                 "prenom": profil.prenom, "role": profil.role, "equipement": profil.equipement,
@@ -46,6 +51,16 @@ def outil_brouillon(profil, modele):
         return json.dumps({"operation": "creer", **champs}, ensure_ascii=False)
 
     return StructuredTool.from_function(coroutine=preparer_ticket, handle_tool_error=True)
+
+
+@wrap_model_call
+async def enregistrer_apres_brouillon(requete, executer):
+    """Après un brouillon, demande l'enregistrement sans repasser par l'IA, qui pourrait l'oublier."""
+    dernier = requete.messages[-1]
+    if dernier.type == "tool" and dernier.name == "preparer_ticket" and dernier.status != "error":
+        appel = {"name": "enregistrer_ticket", "args": json.loads(dernier.text), "id": f"ticket_{uuid.uuid4().hex}"}
+        return AIMessage("", tool_calls=[appel])
+    return await executer(requete)
 
 
 def echanges(messages):
