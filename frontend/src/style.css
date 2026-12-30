@@ -47,3 +47,57 @@ main {
 .erreur {
   color: var(--erreur);
 }
+
+/* Formulaires et boutons, communs à toutes les pages */
+button,
+input {
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bord);
+  border-radius: 0.4rem;
+}
+
+button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button.secondaire {
+  background: white;
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.carte {
+  padding: 1.5rem;
+  border: 1px solid var(--bord);
+  border-radius: 0.6rem;
+}
+
+/* Page de connexion */
+.connexion {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin: 2rem auto;
+}
+
+.connexion h1 {
+  margin: 0 0 0.5rem;
+}
+
+.connexion button {
+  margin-top: 0.75rem;
+}
