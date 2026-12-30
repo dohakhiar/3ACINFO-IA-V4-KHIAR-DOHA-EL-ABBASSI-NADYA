@@ -162,6 +162,21 @@ def test_delai_de_reouverture_et_transition(api):
         i["contenu"] for i in api("Samir").get("/api/tickets/INC-1042").json()["interventions"][1:]]
 
 
+def test_reouverture_fixe_une_nouvelle_echeance(api):
+    def heures_restantes():
+        return sqlite3.connect(api.base).execute(
+            "SELECT (julianday(date_echeance) - julianday('now')) * 24 FROM tickets WHERE numero = 'INC-1042'").fetchone()[0]
+
+    assert heures_restantes() < 0  # créé il y a une semaine, clôturé hier
+    fiche = api("Reda").post("/api/tickets/INC-1042/statut", json={"statut": "rouvert"}).json()
+    assert (fiche["priorite"], fiche["en_retard"]) == ("P2", False)
+    assert heures_restantes() == pytest.approx(8, abs=0.05)
+    # Réévaluer ensuite la priorité ne ramène pas l'échéance à la date de création.
+    fiche = api("Hamza").patch("/api/tickets/INC-1042/priorite", json={"impact": 3, "urgence": 3}).json()
+    assert (fiche["priorite"], fiche["en_retard"]) == ("P1", False)
+    assert heures_restantes() == pytest.approx(4, abs=0.05)
+
+
 def test_affectation_et_priorite(api):
     samir = api("Samir")
     assert samir.post("/api/tickets/INC-1043/affectation", json={"technicien_id": 1}).status_code == 422
