@@ -127,6 +127,15 @@ class TestServeurMCP(unittest.TestCase):
     def test_equipement_d_un_autre(self):
         self.verifier_refus("non attribué", IMANE, "enregistrer_ticket", **VPN, equipement="PC-002")
 
+    def test_equipement_partage_du_site_seulement(self):
+        self.appeler(IMANE, "enregistrer_ticket", **VPN, equipement="IMP-001")
+        self.verifier_refus("non attribué", IMANE, "enregistrer_ticket", **VPN, equipement="IMP-003")
+
+    def test_creation_notee_dans_l_historique(self):
+        numero = self.appeler(IMANE, "enregistrer_ticket", **VPN)["numero"]
+        historique = self.appeler(IMANE, "consulter_tickets", numero=numero)[0]["historique"]
+        self.assertEqual([ligne["contenu"] for ligne in historique], ["Ticket créé avec l'assistant."])
+
     def test_panne_deja_declaree(self):
         self.verifier_refus("déjà déclarée : PAN-204", HAJAR, "enregistrer_ticket", **MESSAGERIE)
         cree = self.appeler(HAJAR, "enregistrer_ticket", **MESSAGERIE, incident="PAN-204")
@@ -149,4 +158,4 @@ class TestServeurMCP(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main()

@@ -40,6 +40,7 @@ def enregistrer_ticket(
                  trouver_equipement(cx, moi, equipement), trouver_incident(cx, moi, service_id, incident),
                  moi["id"], impact, urgence, niveau["code"], date_dans(niveau["delai_heures"])),
             ).lastrowid
+            ajouter_suivi(cx, moi, {"id": ticket_id}, "commentaire", "Ticket créé avec l'assistant.")
         else:
             exiger(numero=numero)
             ticket = trouver_ticket(cx, moi, numero)
@@ -66,12 +67,13 @@ def exiger(**champs):
 
 
 def trouver_equipement(cx, moi, code):
-    """L'équipement doit être partagé ou attribué à l'utilisateur."""
+    """L'équipement doit être attribué à l'utilisateur, ou partagé sur son site."""
     if not code:
         return None
     ligne = cx.execute(
-        "SELECT id FROM equipements WHERE code = ? AND (utilisateur_id IS NULL OR utilisateur_id = ?)",
-        (code.strip().upper(), moi["id"])).fetchone()
+        """SELECT id FROM equipements
+           WHERE code = ? AND (utilisateur_id = ? OR (utilisateur_id IS NULL AND site_id = ?))""",
+        (code.strip().upper(), moi["id"], moi["site_id"])).fetchone()
     if ligne is None:
         raise ToolError(f"Équipement {code} inconnu ou non attribué à l'utilisateur.")
     return ligne["id"]
@@ -133,4 +135,4 @@ def rouvrir(cx, moi, ticket, commentaire):
     niveau = calculer_priorite(cx, ticket["service_id"], ticket["impact"], ticket["urgence"])
     cx.execute("UPDATE tickets SET statut = 'rouvert', date_echeance = ? WHERE id = ?",
                (date_dans(niveau["delai_heures"]), ticket["id"]))
-    ajouter_suivi(cx, moi, ticket, "reouverture", commentaire)
+    ajouter_suivi(cx, moi, ticket, "reouverture", commentaire)
