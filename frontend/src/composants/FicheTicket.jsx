@@ -12,7 +12,8 @@ const SUIVI = {
 }
 
 // Fiche détaillée d'un ticket, avec le fil des interventions.
-export default function FicheTicket({ numero, utilisateur, onFermer, onChange }) {
+// « outils » remplace le commentaire par les actions du technicien.
+export default function FicheTicket({ numero, utilisateur, onFermer, onChange, outils }) {
   const { donnees: ticket, setDonnees, erreur, chargement } = useDonnees(`/tickets/${encodeURIComponent(numero)}`)
   const [commentaire, setCommentaire] = useState('')
   const [envoi, setEnvoi] = useState(false)
@@ -25,11 +26,11 @@ export default function FicheTicket({ numero, utilisateur, onFermer, onChange })
   }, [])
 
   // Chaque action renvoie la fiche à jour.
-  async function agir(action, corps) {
+  async function agir(action, corps, method = 'POST') {
     setRefus('')
     setEnvoi(true)
     try {
-      setDonnees(await appeler(`/tickets/${ticket.numero}/${action}`, { method: 'POST', corps }))
+      setDonnees(await appeler(`/tickets/${ticket.numero}/${action}`, { method, corps }))
       onChange()
       return true
     } catch (e) {
@@ -88,7 +89,8 @@ export default function FicheTicket({ numero, utilisateur, onFermer, onChange })
           </ol>
 
           {refus && <p className="erreur" role="alert">{refus}</p>}
-          {peutAgir && !cloture && (
+          {outils?.({ ticket, agir, envoi })}
+          {!outils && peutAgir && !cloture && (
             <form className="formulaire" onSubmit={commenter}>
               <Champ libelle="Compléter le ticket" multiligne rows={3} maxLength={4000} required
                 value={commentaire} onChange={setCommentaire} />

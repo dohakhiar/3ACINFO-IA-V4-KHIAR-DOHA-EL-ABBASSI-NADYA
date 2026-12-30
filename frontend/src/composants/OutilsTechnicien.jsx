@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import { BoutonConfirme, Champ } from '../commun.jsx'
+
+const IMPACTS = [[1, 'Une personne'], [2, 'Une équipe'], [3, 'Tout un site']]
+const URGENCES = [[1, 'Peut attendre'], [2, 'Gêne le travail'], [3, 'Bloque le travail']]
+
+// Actions du support sur un ticket. Le backend vérifie de nouveau chaque droit.
+export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agir, envoi }) {
+  const [compteRendu, setCompteRendu] = useState('')
+  const [technicien, setTechnicien] = useState('')
+  const [impact, setImpact] = useState(ticket.impact)
+  const [urgence, setUrgence] = useState(ticket.urgence)
+
+  if (ticket.statut === 'cloture') return <p>Ce ticket est clôturé.</p>
+
+  const estTechnicien = utilisateur.role === 'technicien'
+  const libre = ticket.technicien_id === null
+  const traitant = utilisateur.role === 'administrateur' || ticket.technicien_id === utilisateur.id
+  const aTraiter = ['ouvert', 'rouvert'].includes(ticket.statut)
+  const inchange = Number(impact) === ticket.impact && Number(urgence) === ticket.urgence
+  const vide = !compteRendu.trim()
+
+  async function ecrire(action, corps) {
+    if (await agir(action, corps)) setCompteRendu('')
+  }
+
+  async function affecter(evenement) {
+    evenement.preventDefault()
+    if (await agir('affectation', { technicien_id: Number(technicien) })) setTechnicien('')
+  }
+
+  function reevaluer(evenement) {
+    evenement.preventDefault()
+    agir('priorite', { impact: Number(impact), urgence: Number(urgence) }, 'PATCH')
+  }
+
+  return (
+    <>
+      {estTechnicien && aTraiter && (libre || traitant) && (
+        <button type="button" disabled={envoi} onClick={() => agir('prise-en-charge')}>Prendre en charge</button>
+      )}
+      {!libre && !traitant && <p>Ce ticket est affecté à {ticket.technicien}.</p>}
+
+      {traitant && (
+        <div className="formulaire bloc">
+          <Champ libelle="Compte rendu ou solution" multiligne rows={3} maxLength={4000}
+            value={compteRendu} onChange={setCompteRendu} />
+          <div className="actions">
+            <button type="button" disabled={envoi || vide}
+              onClick={() => ecrire('interventions', { contenu: compteRendu })}>
+              Consigner l’intervention
+            </button>
+            {ticket.statut !== 'resolu' && (
+              <BoutonConfirme libelle="Marquer comme résolu" disabled={envoi || vide}
+                question="Enregistrer ce texte comme solution ?"
+                onConfirme={() => ecrire('statut', { statut: 'resolu', commentaire: compteRendu })} />
+            )}
+          </div>
+        </div>
+      )}
+
+      {(libre || traitant) && (
+        <form className="ajustement bloc" onSubmit={affecter}>
+          <Champ libelle={libre ? 'Affecter à' : 'Réaffecter à'} required value={technicien} onChange={setTechnicien}
+            choix={[['', 'Choisir…'], ...techniciens.filter((t) => t.id !== ticket.technicien_id)
+              .map((t) => [t.id, `${t.prenom} ${t.nom}`])]} />
+          <button type="submit" className="secondaire" disabled={envoi}>Affecter</button>
+        </form>
+      )}
+
+      {traitant && (
+        <form className="ajustement bloc" onSubmit={reevaluer}>
+          <Champ libelle="Personnes touchées" choix={IMPACTS} value={impact} onChange={setImpact} />
+          <Champ libelle="Urgence" choix={URGENCES} value={urgence} onChange={setUrgence} />
+          <button type="submit" className="secondaire" disabled={envoi || inchange}>Réévaluer la priorité</button>
+        </form>
+      )}
+    </>
+  )
+}
