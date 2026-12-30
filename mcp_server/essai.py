@@ -26,20 +26,28 @@ async def main():
     async with client_mcp(IMANE) as client:
         outils = await client.list_tools()
         print("Outils découverts :", [outil.name for outil in outils])
-        print("\n===== IMANE =====")
-        await appeler(client, "rechercher_actifs_incidents", objet="equipement", mots="PC")
-        await appeler(client, "consulter_tickets")
-        await appeler(client, "consulter_tickets", numero="INC-1042")
+        print("\n===== IMANE : créer un ticket =====")
+        await appeler(client, "enregistrer_ticket", operation="creer", titre="VPN en panne")
+        await appeler(client, "enregistrer_ticket", operation="creer",
+                      titre="VPN en panne", description="Erreur d'authentification avant une réunion.",
+                      essais_realises="Connexion Internet vérifiée, client VPN relancé.",
+                      categorie="VPN", service="VPN", impact=1, urgence=3, equipement="PC-001")
+        await appeler(client, "enregistrer_ticket", operation="cloturer", numero="INC-1038")
 
     async with client_mcp(REDA) as client:
-        print("\n===== REDA =====")
-        await appeler(client, "consulter_tickets", numero="INC-1042")
+        print("\n===== REDA : rouvrir et clôturer =====")
+        await appeler(client, "enregistrer_ticket", operation="rouvrir", numero="INC-1042",
+                      commentaire="Le Wi-Fi recommence à couper.")
+        await appeler(client, "enregistrer_ticket", operation="cloturer", numero="INC-1038")
+        await appeler(client, "enregistrer_ticket", operation="cloturer", numero="INC-1038")
 
     async with client_mcp(HAJAR) as client:
-        print("\n===== HAJAR =====")
-        await appeler(client, "rechercher_actifs_incidents", objet="incident")
-        await appeler(client, "rechercher_actifs_incidents", objet="equipement", mots="imprimante 2e étage")
-        await appeler(client, "rechercher_actifs_incidents", objet="service", etat="cassé")
+        print("\n===== HAJAR : panne déjà connue, puis délai dépassé =====")
+        await appeler(client, "enregistrer_ticket", operation="creer",
+                      titre="Messagerie bloquée", description="Aucun message reçu.",
+                      categorie="Messagerie", service="Messagerie", impact=1, urgence=2)
+        await appeler(client, "enregistrer_ticket", operation="rouvrir", numero="INC-1021",
+                      commentaire="L'imprimante a encore disparu.")
 
 
 asyncio.run(main())
