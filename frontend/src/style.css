@@ -364,3 +364,12 @@ button.lien[aria-current='true'] {
   border-radius: 0 0.25rem 0.25rem 0;
   background: var(--accent);
 }
+
+/* Documents */
+.succes {
+  color: #14532d;
+}
+
+.liste .actions {
+  justify-content: flex-end;
+}
