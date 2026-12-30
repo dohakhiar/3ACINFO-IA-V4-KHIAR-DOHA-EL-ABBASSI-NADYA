@@ -1,0 +1,92 @@
+/* Tableau de bord */
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.indicateurs > * {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 0.625rem;
+  padding: 0.75rem 1.25rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.indicateurs > * + * {
+  border-left: 1px solid var(--bord);
+}
+
+.indicateurs > a:hover {
+  background: var(--fond);
+}
+
+.indicateurs span {
+  grid-column: 1 / -1;
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+}
+
+.indicateurs strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.indicateurs .alerte {
+  color: var(--rouge);
+  font-weight: 500;
+}
+
+.accueil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.accueil > div {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.accueil h3 {
+  margin-bottom: 0.25rem;
+  color: var(--texte-doux);
+  font-weight: 500;
+}
+
+.liste.dense > li {
+  padding: 0.4375rem 0;
+}
+
+/* L'état normal reste discret : seuls les problèmes ressortent. */
+.dense .etiquette.bon {
+  padding-right: 0;
+  background: none;
+}
+
+@media (max-width: 75rem) {
+  .accueil {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .indicateurs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indicateurs > :nth-child(3) {
+    border-left: 0;
+  }
+
+  .indicateurs > :nth-child(n + 3) {
+    border-top: 1px solid var(--bord);
+  }
+}

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { appeler } from './api.js'
+import { Message } from './commun.jsx'
+import Structure from './composants/Structure.jsx'
 import Assistant from './pages/Assistant.jsx'
 import Connexion from './pages/Connexion.jsx'
 import Documents from './pages/Documents.jsx'
@@ -51,55 +53,31 @@ export default function App() {
     setUtilisateur(null)
   }
 
-  if (chargement) return <main><p role="status">Chargement…</p></main>
-
-  if (erreur) {
+  if (chargement || erreur) {
     return (
-      <main>
-        <p className="erreur" role="alert">{erreur}</p>
-        <button type="button" onClick={retrouverSession}>Réessayer</button>
+      <main className="plein-ecran">
+        <img src="/logo.png" alt="ResolvIT" width="72" height="72" />
+        {chargement && <p role="status">Chargement…</p>}
+        {erreur && <Message ton="erreur">{erreur}</Message>}
+        {erreur && <button type="button" onClick={retrouverSession}>Réessayer</button>}
       </main>
     )
   }
 
-  if (!utilisateur) {
-    return (
-      <>
-        <header><strong>ResolvIT</strong></header>
-        <main>
-          {expiree && <p role="status">Votre session a expiré. Reconnectez-vous.</p>}
-          <Connexion surConnexion={ouvrirSession} />
-        </main>
-      </>
-    )
-  }
+  if (!utilisateur) return <Connexion expiree={expiree} surConnexion={ouvrirSession} />
 
   const support = utilisateur.role !== 'utilisateur'
 
   return (
-    <>
-      <header>
-        <strong>ResolvIT</strong>
-        <nav>
-          <NavLink to="/">Tableau de bord</NavLink>
-          <NavLink to="/tickets">Tickets et parc</NavLink>
-          <NavLink to="/assistant">Assistant</NavLink>
-          {support && <NavLink to="/technicien">Technicien</NavLink>}
-          {support && <NavLink to="/documents">Documents</NavLink>}
-        </nav>
-        <span>{utilisateur.prenom} {utilisateur.nom} ({utilisateur.role})</span>
-        <button type="button" className="secondaire" onClick={seDeconnecter}>Se déconnecter</button>
-      </header>
-      <main>
-        <Routes>
-          <Route path="/" element={<TableauDeBord utilisateur={utilisateur} />} />
-          <Route path="/tickets" element={<Tickets utilisateur={utilisateur} />} />
-          <Route path="/assistant" element={<Assistant />} />
-          {support && <Route path="/technicien" element={<Technicien utilisateur={utilisateur} />} />}
-          {support && <Route path="/documents" element={<Documents utilisateur={utilisateur} />} />}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-    </>
+    <Structure utilisateur={utilisateur} surDeconnexion={seDeconnecter}>
+      <Routes>
+        <Route path="/" element={<TableauDeBord utilisateur={utilisateur} />} />
+        <Route path="/tickets" element={<Tickets utilisateur={utilisateur} />} />
+        <Route path="/assistant" element={<Assistant />} />
+        {support && <Route path="/technicien" element={<Technicien utilisateur={utilisateur} />} />}
+        {support && <Route path="/documents" element={<Documents utilisateur={utilisateur} />} />}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Structure>
   )
 }

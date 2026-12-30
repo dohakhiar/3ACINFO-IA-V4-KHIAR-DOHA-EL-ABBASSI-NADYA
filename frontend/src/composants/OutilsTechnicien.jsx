@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BoutonConfirme, Champ } from '../commun.jsx'
+import { BoutonConfirme, Champ, Message, Panneau, Segments } from '../commun.jsx'
 
 const IMPACTS = [[1, 'Une personne'], [2, 'Une équipe'], [3, 'Tout un site']]
 const URGENCES = [[1, 'Peut attendre'], [2, 'Gêne le travail'], [3, 'Bloque le travail']]
@@ -11,7 +11,7 @@ export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agi
   const [impact, setImpact] = useState(ticket.impact)
   const [urgence, setUrgence] = useState(ticket.urgence)
 
-  if (ticket.statut === 'cloture') return <p>Ce ticket est clôturé.</p>
+  if (ticket.statut === 'cloture') return <Message>Ce ticket est clôturé. Rouvrez-le pour le modifier.</Message>
 
   const estTechnicien = utilisateur.role === 'technicien'
   const libre = ticket.technicien_id === null
@@ -35,16 +35,19 @@ export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agi
   }
 
   return (
-    <>
+    <Panneau titre="Traitement" className="traitement">
+      {!libre && !traitant && <p>Ce ticket est affecté à {ticket.technicien}. Vous pouvez le consulter, sans le modifier.</p>}
       {estTechnicien && aTraiter && (libre || traitant) && (
-        <button type="button" disabled={envoi} onClick={() => agir('prise-en-charge')}>Prendre en charge</button>
+        <div className="prise">
+          <p>{libre ? 'Aucun technicien ne traite encore ce ticket.' : 'Ce ticket vous est affecté.'}</p>
+          <button type="button" disabled={envoi} onClick={() => agir('prise-en-charge')}>Prendre en charge</button>
+        </div>
       )}
-      {!libre && !traitant && <p>Ce ticket est affecté à {ticket.technicien}.</p>}
 
       {traitant && (
-        <div className="formulaire bloc">
-          <Champ libelle="Compte rendu ou solution" multiligne rows={3} maxLength={4000}
-            value={compteRendu} onChange={setCompteRendu} />
+        <div className="formulaire">
+          <Champ libelle="Compte rendu ou solution" multiligne rows={4} maxLength={4000}
+            placeholder="Ce que vous avez vérifié, fait et constaté" value={compteRendu} onChange={setCompteRendu} />
           <div className="actions">
             <button type="button" disabled={envoi || vide}
               onClick={() => ecrire('interventions', { contenu: compteRendu })}>
@@ -52,7 +55,7 @@ export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agi
             </button>
             {ticket.statut !== 'resolu' && (
               <BoutonConfirme libelle="Marquer comme résolu" disabled={envoi || vide}
-                question="Enregistrer ce texte comme solution ?"
+                question="Enregistrer ce texte comme solution ?" detail="Le demandeur verra la solution dans son ticket."
                 onConfirme={() => ecrire('statut', { statut: 'resolu', commentaire: compteRendu })} />
             )}
           </div>
@@ -60,21 +63,27 @@ export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agi
       )}
 
       {(libre || traitant) && (
-        <form className="ajustement bloc" onSubmit={affecter}>
-          <Champ libelle={libre ? 'Affecter à' : 'Réaffecter à'} required value={technicien} onChange={setTechnicien}
-            choix={[['', 'Choisir…'], ...techniciens.filter((t) => t.id !== ticket.technicien_id)
-              .map((t) => [t.id, `${t.prenom} ${t.nom}`])]} />
-          <button type="submit" className="secondaire" disabled={envoi}>Affecter</button>
-        </form>
+        <details>
+          <summary>{libre ? 'Affecter à un technicien' : 'Réaffecter à un autre technicien'}</summary>
+          <form className="ajustement" onSubmit={affecter}>
+            <Champ libelle="Technicien" required value={technicien} onChange={setTechnicien}
+              choix={[['', 'Choisir…'], ...techniciens.filter((t) => t.id !== ticket.technicien_id)
+                .map((t) => [t.id, `${t.prenom} ${t.nom}`])]} />
+            <button type="submit" className="secondaire" disabled={envoi}>Affecter</button>
+          </form>
+        </details>
       )}
 
       {traitant && (
-        <form className="ajustement bloc" onSubmit={reevaluer}>
-          <Champ libelle="Personnes touchées" choix={IMPACTS} value={impact} onChange={setImpact} />
-          <Champ libelle="Urgence" choix={URGENCES} value={urgence} onChange={setUrgence} />
-          <button type="submit" className="secondaire" disabled={envoi || inchange}>Réévaluer la priorité</button>
-        </form>
+        <details>
+          <summary>Réévaluer la priorité</summary>
+          <form className="ajustement" onSubmit={reevaluer}>
+            <Segments libelle="Personnes touchées" choix={IMPACTS} value={impact} onChange={setImpact} />
+            <Segments libelle="Urgence" choix={URGENCES} value={urgence} onChange={setUrgence} />
+            <button type="submit" className="secondaire" disabled={envoi || inchange}>Enregistrer</button>
+          </form>
+        </details>
       )}
-    </>
+    </Panneau>
   )
 }
