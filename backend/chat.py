@@ -76,7 +76,7 @@ async def envoyer(question: Question, utilisateur=Depends(utilisateur_courant), 
                 with cx:
                     cx.execute("DELETE FROM conversations WHERE id = ?", (conversation_id,))
             raise traduire(erreur, "L'assistant est indisponible. Réessayez dans un instant, "
-                                   "ou créez votre ticket depuis « Tickets et parc ».") from erreur
+                                   "ou créez votre ticket depuis « Nouveau ticket ».") from erreur
         enregistrer(cx, conversation_id, "utilisateur", {"contenu": question.contenu})
         enregistrer(cx, conversation_id, "assistant", reponse)
     return {"conversation_id": conversation_id, "reponse": reponse, "confirmation": a_confirmer(cx, conversation_id)}
