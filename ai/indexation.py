@@ -33,6 +33,8 @@ def nettoyer_metadonnees(fragment):
         "titre",
         "reference",
         "format",
+        "type",
+        "categorie",
         "version",
         "systeme",
         "etape",
