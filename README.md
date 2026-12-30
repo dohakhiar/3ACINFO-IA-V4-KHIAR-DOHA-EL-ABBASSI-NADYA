@@ -92,7 +92,7 @@ cd 3ACINFO-IA-V4-KHIAR-DOHA-EL-ABBASSI-NADYA
 ```
 
 ```bash
-python -m pip install -r backend/requirements.txt
+python -m pip install -r backend/requirements.txt -r ai/requirements-rag.txt
 cd frontend
 npm install
 ```
@@ -100,6 +100,12 @@ npm install
 ### Variables d'environnement
 
 Copier `.env.example` vers `.env`, puis renseigner les valeurs. Le fichier `.env` ne doit jamais être ajouté au dépôt.
+
+`JWT_SECRET` est obligatoire pour la connexion (32 caractères au minimum) :
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
 
 ### Initialisation de la base
 
@@ -109,13 +115,21 @@ python data/init_db.py
 
 Aucune dépendance n'est nécessaire pour cette étape. Le script crée `resolvit.db` avec le jeu de démonstration. Pour repartir de zéro, ajouter `--reset`. Le schéma est décrit dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md).
 
-Tests de la base :
+Tests :
 
 ```bash
-python -m unittest discover tests
+python -m pytest tests
 ```
 
 ### Création de l'index vectoriel
+
+En une seule commande, à partir de `ai/corpus/` :
+
+```bash
+python -m ai.pipeline
+```
+
+L'écran Documents lance la même mise à jour (`POST /api/documents/reindexation`). Les étapes peuvent aussi être lancées séparément.
 
 Les embeddings des fragments sont générés depuis `data/metadata/` avec :
 
