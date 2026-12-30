@@ -170,7 +170,7 @@ python -c "from ai.rag import repondre_avec_contexte; print(repondre_avec_contex
 
 ## Lancement
 
-1. Serveur MCP : à compléter
+1. Serveur MCP, depuis la racine : `python -m mcp_server.serveur` (essai sans IA : `python -m mcp_server.essai`)
 2. Backend, depuis la racine : `python -m uvicorn backend.main:app --reload` (API : http://127.0.0.1:8000/docs)
 3. Frontend, depuis `frontend/` : `npm run dev` (http://localhost:5173)
 
