@@ -1,6 +1,13 @@
 """Préparation du contexte documentaire et des sources citées."""
 
+import re
+
 from ai.recherche import rechercher
+
+
+def neutraliser(texte):
+    """Retire les balises de documentation : un document importé ne peut pas sortir de sa zone."""
+    return re.sub(r"<\s*/?\s*documentation\s*>", "", texte, flags=re.IGNORECASE)
 
 
 def etiquette_source(passage):
@@ -54,7 +61,7 @@ def preparer_contexte(passages):
         etape = passage.get("etape")
         titre_etape = f"Étape {etape}" if etape is not None else "Passage"
         blocs.append(
-            f"[S{indice}] {titre_etape}\n{texte.strip()}"
+            f"[S{indice}] {titre_etape}\n{neutraliser(texte).strip()}"
         )
 
     return {
