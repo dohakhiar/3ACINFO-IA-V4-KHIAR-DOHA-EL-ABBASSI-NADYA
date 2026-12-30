@@ -1,2 +1,9 @@
 fastapi
 uvicorn
+pyjwt
+python-dotenv
+python-multipart
+
+# Tests
+pytest
+httpx
