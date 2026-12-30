@@ -311,7 +311,8 @@ def changer_statut(numero: str, corps: ChangementStatut, cx=Depends(base),
     """Change le statut. La base vérifie la transition et le délai de réouverture de 7 jours.
 
     Le demandeur peut clôturer ou rouvrir ; seule la personne qui traite le ticket
-    peut le passer en cours ou résolu. L'échéance d'origine est conservée.
+    peut le passer en cours ou résolu. Une réouverture fixe une nouvelle
+    échéance, comme le serveur MCP : maintenant + délai de la priorité.
     """
     ticket = ticket_visible(cx, numero, utilisateur)
     if not (ticket["demandeur_id"] == utilisateur["id"] and corps.statut in ("cloture", "rouvert")):
@@ -324,6 +325,10 @@ def changer_statut(numero: str, corps: ChangementStatut, cx=Depends(base),
         raise HTTPException(422, "Décrivez la solution dans le commentaire.")
     with cx:
         modifier(cx, "tickets", ticket["id"], {"statut": corps.statut})
+        if corps.statut == "rouvert":
+            niveau = calculer_priorite(cx, ticket["service_id"], ticket["impact"], ticket["urgence"])
+            cx.execute("UPDATE tickets SET date_echeance = datetime('now', ?) WHERE id = ?",
+                       (f"+{niveau['delai_heures']} hours", ticket["id"]))
         consigner(cx, ticket, utilisateur, type_, texte)
     return fiche(cx, numero, utilisateur)
 
@@ -331,14 +336,18 @@ def changer_statut(numero: str, corps: ChangementStatut, cx=Depends(base),
 @router.patch("/tickets/{numero}/priorite")
 def reevaluer_priorite(numero: str, corps: Evaluation, cx=Depends(base),
                        utilisateur=Depends(exiger_role("technicien", "administrateur"))):
-    """Change l'impact et l'urgence : la priorité et l'échéance sont relues dans la matrice."""
+    """Change l'impact et l'urgence : la priorité et l'échéance sont relues dans la matrice.
+
+    Le délai part de la dernière réouverture ou, à défaut, de la création.
+    """
     ticket = ticket_visible(cx, numero, utilisateur)
     exiger_traitant(ticket, utilisateur)
     refuser_si_cloture(ticket)
     niveau = calculer_priorite(cx, ticket["service_id"], corps.impact, corps.urgence)
     with cx:
         cx.execute("UPDATE tickets SET impact = ?, urgence = ?, priorite = ?, "
-                   "date_echeance = datetime(date_creation, ?) WHERE id = ?",
+                   "date_echeance = datetime(COALESCE((SELECT MAX(date) FROM interventions "
+                   "WHERE ticket_id = tickets.id AND type = 'reouverture'), date_creation), ?) WHERE id = ?",
                    (corps.impact, corps.urgence, niveau["priorite"], f"+{niveau['delai_heures']} hours", ticket["id"]))
         consigner(cx, ticket, utilisateur, "commentaire",
                   f"Priorité réévaluée : {ticket['priorite']} vers {niveau['priorite']}.")
