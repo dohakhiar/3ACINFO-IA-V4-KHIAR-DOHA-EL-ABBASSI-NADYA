@@ -93,7 +93,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<TableauDeBord utilisateur={utilisateur} />} />
-          <Route path="/tickets" element={<Tickets />} />
+          <Route path="/tickets" element={<Tickets utilisateur={utilisateur} />} />
           <Route path="/assistant" element={<Assistant />} />
           {support && <Route path="/technicien" element={<Technicien />} />}
           {support && <Route path="/documents" element={<Documents />} />}
