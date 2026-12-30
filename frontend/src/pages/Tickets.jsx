@@ -1,102 +1,104 @@
-import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
-  avecFiltres, Champ, choixLibelles, choixNoms, Etat, Etiquette, formaterDate, TOUS, useDonnees,
+  avecFiltres, Champ, choixLibelles, choixNoms, Etat, TitrePage, TOUS, useDonnees, usePages, Vide,
 } from '../commun.jsx'
 import FicheTicket from '../composants/FicheTicket.jsx'
+import Icone from '../composants/Icone.jsx'
 import Incidents from '../composants/Incidents.jsx'
 import NouveauTicket from '../composants/NouveauTicket.jsx'
 import Parc from '../composants/Parc.jsx'
+import TableTickets from '../composants/TableTickets.jsx'
+import '../styles/tickets.css'
 
-const ONGLETS = { tickets: 'Tickets', parc: 'Équipements', incidents: 'Incidents' }
+const VIDES = { recherche: '', statut: '', priorite: '', categorie_id: '', service_id: '' }
 
 export default function Tickets({ utilisateur }) {
-  // L'onglet et le ticket ouvert sont dans l'adresse : /tickets?ticket=INC-1043
-  const [parametres, setParametres] = useSearchParams()
-  const onglet = ONGLETS[parametres.get('onglet')] ? parametres.get('onglet') : 'tickets'
+  // La vue est dans l'adresse : ?onglet=parc, ?onglet=incidents, ?ticket=INC-1043 ou ?nouveau=1
+  const [parametres] = useSearchParams()
+  const onglet = parametres.get('onglet')
   const { donnees: listes, erreur, chargement } = useDonnees('/referentiels')
 
-  return (
-    <>
-      <h1>Tickets et parc</h1>
-      <div className="onglets">
-        {Object.entries(ONGLETS).map(([code, libelle]) => (
-          <button key={code} type="button" className="secondaire" aria-pressed={onglet === code}
-            onClick={() => setParametres({ onglet: code })}>
-            {libelle}
-          </button>
-        ))}
-      </div>
-      <Etat chargement={chargement} erreur={erreur} />
-      {listes && onglet === 'tickets' && (
-        <ListeTickets utilisateur={utilisateur} listes={listes} ouvert={parametres.get('ticket')}
-          ouvrir={(numero) => setParametres(numero ? { ticket: numero } : {})} />
-      )}
-      {listes && onglet === 'parc' && <Parc utilisateur={utilisateur} listes={listes} />}
-      {listes && onglet === 'incidents' && <Incidents listes={listes} />}
-    </>
-  )
+  if (!listes) return <Etat chargement={chargement} erreur={erreur} />
+  if (onglet === 'parc') return <Parc utilisateur={utilisateur} listes={listes} />
+  if (onglet === 'incidents') return <Incidents listes={listes} />
+  return <ListeTickets utilisateur={utilisateur} listes={listes} parametres={parametres} />
 }
 
-function ListeTickets({ utilisateur, listes, ouvert, ouvrir }) {
-  const [filtres, setFiltres] = useState({ recherche: '', statut: '', priorite: '', categorie_id: '', service_id: '' })
-  const [creation, setCreation] = useState(false)
+function ListeTickets({ utilisateur, listes, parametres }) {
+  const support = utilisateur.role !== 'utilisateur'
+  const naviguer = useNavigate()
+  const lieu = useLocation()
+  const recherche = parametres.get('recherche')
+  const ouvert = parametres.get('ticket')
+  const [filtres, setFiltres] = useState({ ...VIDES, recherche: recherche ?? '' })
   const { donnees, erreur, chargement, recharger } = useDonnees(avecFiltres('/tickets', filtres))
+  const { visibles, pagination } = usePages(donnees ?? [], JSON.stringify(filtres))
+
+  // Une recherche lancée depuis le header remplace les filtres.
+  useEffect(() => {
+    if (recherche !== null) setFiltres({ ...VIDES, recherche })
+  }, [lieu.key, recherche])
 
   const champ = (nom) => ({
     value: filtres[nom],
     onChange: (valeur) => setFiltres((f) => ({ ...f, [nom]: valeur })),
   })
 
-  if (creation) {
+  if (parametres.get('nouveau')) {
     return (
-      <NouveauTicket utilisateur={utilisateur} listes={listes} onAnnuler={() => setCreation(false)}
+      <NouveauTicket utilisateur={utilisateur} listes={listes} onAnnuler={() => naviguer('/tickets')}
         onCree={(numero) => {
-          setCreation(false)
           recharger()
-          ouvrir(numero)
+          naviguer(`/tickets?ticket=${numero}`, { replace: true })
         }} />
     )
   }
 
+  if (ouvert) {
+    return (
+      <FicheTicket key={ouvert} numero={ouvert} utilisateur={utilisateur}
+        onFermer={() => naviguer('/tickets')} onChange={recharger} />
+    )
+  }
+
+  const filtre = Object.values(filtres).some(Boolean)
   return (
     <>
-      <div className="filtres">
-        <Champ libelle="Rechercher" type="search" placeholder="Numéro ou mot du ticket" {...champ('recherche')} />
-        <Champ libelle="Statut" {...champ('statut')}
-          choix={[TOUS, ...choixLibelles('ouvert', 'en_cours', 'rouvert', 'resolu', 'cloture')]} />
-        <Champ libelle="Priorité" choix={[TOUS, ...listes.priorites.map((p) => [p.code, p.libelle])]} {...champ('priorite')} />
-        <Champ libelle="Catégorie" choix={[TOUS, ...choixNoms(listes.categories)]} {...champ('categorie_id')} />
-        <Champ libelle="Service" choix={[TOUS, ...choixNoms(listes.services)]} {...champ('service_id')} />
-      </div>
-      <button type="button" onClick={() => setCreation(true)}>Nouveau ticket</button>
-      <div className="grille espace">
-        {ouvert && (
-          <FicheTicket key={ouvert} numero={ouvert} utilisateur={utilisateur}
-            onFermer={() => ouvrir(null)} onChange={recharger} />
+      <TitrePage titre="Tickets" resume={support ? 'Toutes les demandes, par priorité puis par échéance.'
+        : 'Vos demandes, par priorité puis par échéance.'} />
+      <section className="carte">
+        <div className="filtres">
+          <Champ libelle="Rechercher" type="search" placeholder="Numéro ou mot du ticket" {...champ('recherche')} />
+          <Champ libelle="Statut" {...champ('statut')}
+            choix={[TOUS, ...choixLibelles('ouvert', 'en_cours', 'rouvert', 'resolu', 'cloture')]} />
+          <Champ libelle="Priorité" choix={[['', 'Toutes'], ...listes.priorites.map((p) => [p.code, p.libelle])]}
+            {...champ('priorite')} />
+          <Champ libelle="Catégorie" choix={[['', 'Toutes'], ...choixNoms(listes.categories)]} {...champ('categorie_id')} />
+          <Champ libelle="Service" choix={[TOUS, ...choixNoms(listes.services)]} {...champ('service_id')} />
+          {filtre && (
+            <button type="button" className="discret" onClick={() => setFiltres(VIDES)}>Effacer les filtres</button>
+          )}
+        </div>
+        <Etat chargement={chargement && !donnees} erreur={erreur} />
+        {donnees?.length === 0 && (
+          <Vide titre={filtre ? 'Aucun ticket ne correspond' : 'Aucun ticket pour le moment'}>
+            {filtre ? 'Modifiez la recherche ou effacez les filtres.' : 'Décrivez votre problème et le support le prendra en charge.'}
+            {!filtre && (
+              <div>
+                <button type="button" onClick={() => naviguer('/tickets?nouveau=1')}><Icone nom="plus" />Nouveau ticket</button>
+              </div>
+            )}
+          </Vide>
         )}
-        <section className="carte">
-          <h2>Tickets {donnees && `(${donnees.length})`}</h2>
-          <Etat chargement={chargement && !donnees} erreur={erreur} />
-          {donnees?.length === 0 && <p>Aucun ticket ne correspond.</p>}
-          <ul className="liste">
-            {donnees?.map((t) => (
-              <li key={t.id}>
-                <div>
-                  <button type="button" className="lien" aria-current={t.numero === ouvert} onClick={() => ouvrir(t.numero)}>
-                    {t.titre}
-                  </button>
-                  <small>
-                    {t.numero}, priorité {t.priorite_libelle.toLowerCase()}, échéance le {formaterDate(t.date_echeance)}
-                    {t.en_retard && <span className="erreur"> (en retard)</span>}
-                  </small>
-                </div>
-                <Etiquette code={t.statut} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+        {donnees?.length > 0 && (
+          <div className={chargement ? 'occupe' : ''}>
+            <TableTickets groupes={[['', visibles]]} adresse={(t) => `/tickets?ticket=${t.numero}`}
+              demandeur={support} technicien />
+            {pagination}
+          </div>
+        )}
+      </section>
     </>
   )
 }

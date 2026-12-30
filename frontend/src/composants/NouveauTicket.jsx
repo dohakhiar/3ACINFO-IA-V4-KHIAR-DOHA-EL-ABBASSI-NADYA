@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { appeler } from '../api.js'
-import { avecFiltres, Champ, choixNoms, Etat, useDonnees } from '../commun.jsx'
+import {
+  avecFiltres, Champ, choixNoms, Etat, Message, Priorite, Segments, TitrePage, useDonnees,
+} from '../commun.jsx'
 
 const CHOISIR = ['', 'Choisir…']
 const IMPACTS = [[1, 'Une personne'], [2, 'Une équipe'], [3, 'Tout un site']]
@@ -61,38 +63,55 @@ export default function NouveauTicket({ utilisateur, listes, onCree, onAnnuler }
   }
 
   return (
-    <form className="carte formulaire" onSubmit={creer}>
-      <h2>Nouveau ticket</h2>
-      <Champ libelle="Titre" required minLength={3} maxLength={150} {...champ('titre')} />
-      <Champ libelle="Description du problème" multiligne rows={4} maxLength={4000} required {...champ('description')} />
-      <Champ libelle="Essais déjà réalisés (facultatif)" multiligne rows={2} maxLength={4000} {...champ('essais')} />
-      <div className="filtres">
-        <Champ libelle="Catégorie" required choix={[CHOISIR, ...choixNoms(listes.categories)]} {...champ('categorie')} />
-        <Champ libelle="Service concerné" required choix={[CHOISIR, ...choixNoms(listes.services)]}
-          value={service} onChange={choisirService} />
-        <Champ libelle="Équipement (facultatif)" {...champ('equipement')}
-          choix={[['', 'Aucun'], ...(equipements.donnees ?? []).map((e) => [e.code, `${e.code}, ${e.modele}`])]} />
-        <Champ libelle="Personnes touchées" choix={IMPACTS} {...champ('impact')} />
-        <Champ libelle="Urgence" choix={URGENCES} {...champ('urgence')} />
-      </div>
-      <Etat erreur={equipements.erreur || priorite.erreur || pannes.erreur} />
-      {pannes.donnees?.length > 0 && (
-        <Champ libelle="Une panne est déjà déclarée pour ce service. Est-ce votre problème ?" required
-          value={panne} onChange={setPanne}
-          choix={[CHOISIR, ...pannes.donnees.map((p) => [p.numero, `Oui, ${p.numero} : ${p.titre}`]),
-            ['autre', 'Non, c’est un autre problème']]} />
-      )}
-      {priorite.donnees && (
-        <p role="status">
-          Priorité estimée : <strong>{priorite.donnees.libelle} ({priorite.donnees.priorite})</strong>,
-          résolution visée sous {priorite.donnees.delai_heures} heures.
-        </p>
-      )}
-      {refus && <p className="erreur" role="alert">{refus}</p>}
-      <div className="actions">
-        <button type="submit" disabled={envoi || pannes.chargement}>{envoi ? 'Création…' : 'Créer le ticket'}</button>
-        <button type="button" className="secondaire" onClick={onAnnuler}>Annuler</button>
-      </div>
-    </form>
+    <>
+      <TitrePage titre="Nouveau ticket" resume="Plus la description est précise, plus la prise en charge est rapide." />
+      <form className="creation" onSubmit={creer}>
+        <div>
+          <section className="carte formulaire">
+            <h2>Le problème</h2>
+            <Champ libelle="Titre" required minLength={3} maxLength={150}
+              placeholder="Exemple : le VPN ne se connecte plus" {...champ('titre')} />
+            <Champ libelle="Description du problème" multiligne rows={4} maxLength={4000} required
+              placeholder="Ce que vous observez, depuis quand, et le message d’erreur affiché" {...champ('description')} />
+            <Champ libelle="Essais déjà réalisés (facultatif)" multiligne rows={2} maxLength={4000} {...champ('essais')} />
+          </section>
+          <section className="carte formulaire">
+            <h2>Ce qui est touché</h2>
+            <div className="colonnes">
+              <Champ libelle="Catégorie" required choix={[CHOISIR, ...choixNoms(listes.categories)]} {...champ('categorie')} />
+              <Champ libelle="Service concerné" required choix={[CHOISIR, ...choixNoms(listes.services)]}
+                value={service} onChange={choisirService} />
+              <Champ libelle="Équipement (facultatif)" {...champ('equipement')}
+                choix={[['', 'Aucun'], ...(equipements.donnees ?? []).map((e) => [e.code, `${e.code}, ${e.modele}`])]} />
+            </div>
+            <Segments libelle="Personnes touchées" choix={IMPACTS} {...champ('impact')} />
+            <Segments libelle="Urgence" choix={URGENCES} {...champ('urgence')} />
+            <Etat erreur={equipements.erreur || priorite.erreur || pannes.erreur} />
+            {pannes.donnees?.length > 0 && (
+              <div className="panne-declaree">
+                <Message ton="attention">Une panne est déjà déclarée pour ce service sur votre site.</Message>
+                <Champ libelle="Est-ce votre problème ?" required value={panne} onChange={setPanne}
+                  choix={[CHOISIR, ...pannes.donnees.map((p) => [p.numero, `Oui, ${p.numero} : ${p.titre}`]),
+                    ['autre', 'Non, c’est un autre problème']]} />
+              </div>
+            )}
+          </section>
+        </div>
+        <aside className="carte">
+          <h2>Priorité estimée</h2>
+          <div role="status">
+            {priorite.donnees ? (
+              <>
+                <Priorite code={priorite.donnees.priorite} libelle={priorite.donnees.libelle} />
+                <p>Résolution visée sous {priorite.donnees.delai_heures} heures.</p>
+              </>
+            ) : <p>Choisissez le service concerné pour connaître la priorité et le délai.</p>}
+          </div>
+          {refus && <Message ton="erreur">{refus}</Message>}
+          <button type="submit" disabled={envoi || pannes.chargement}>{envoi ? 'Création…' : 'Créer le ticket'}</button>
+          <button type="button" className="secondaire" onClick={onAnnuler}>Annuler</button>
+        </aside>
+      </form>
+    </>
   )
 }

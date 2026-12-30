@@ -1,0 +1,62 @@
+/* Tickets, équipements et incidents */
+.filtres > button {
+  margin-left: auto;
+}
+
+.tableau .deplie td {
+  padding: 0.75rem 1rem 1rem;
+  background: var(--fond);
+}
+
+.tableau tr:has(+ .deplie) td {
+  border-bottom: 0;
+}
+
+/* ---------- Création d'un ticket ---------- */
+.creation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.creation > div {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.creation .colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.creation aside {
+  position: sticky;
+  top: 4.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.creation aside p {
+  margin-top: 0.25rem;
+  color: var(--texte-doux);
+}
+
+.creation aside .message {
+  margin: 0;
+}
+
+.panne-declaree .message {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 60rem) {
+  .creation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creation aside {
+    position: static;
+  }
+}
