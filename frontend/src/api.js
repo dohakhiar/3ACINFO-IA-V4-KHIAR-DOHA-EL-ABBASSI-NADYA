@@ -1,16 +1,18 @@
 // Toutes les pages passent par cette fonction pour appeler le backend.
 // Exemple : appeler('/tickets', { method: 'POST', corps: { titre: '...' } })
+// Pour envoyer un fichier, « corps » est un FormData.
 export async function appeler(chemin, { method = 'GET', corps } = {}) {
   const jeton = localStorage.getItem('jeton')
+  const fichier = corps instanceof FormData
   let reponse
   try {
     reponse = await fetch(`/api${chemin}`, {
       method,
       headers: {
-        ...(corps && { 'Content-Type': 'application/json' }),
+        ...(corps && !fichier && { 'Content-Type': 'application/json' }),
         ...(jeton && { Authorization: `Bearer ${jeton}` }),
       },
-      body: corps && JSON.stringify(corps),
+      body: corps && !fichier ? JSON.stringify(corps) : corps,
     })
   } catch {
     throw new Error('Le serveur ne répond pas.')
