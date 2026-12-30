@@ -101,3 +101,78 @@ button:disabled {
 .connexion button {
   margin-top: 0.75rem;
 }
+
+
+
+/* Tableau de bord et listes, communs aux écrans suivants */
+.titre-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.titre-page h1 {
+  margin: 0;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.carte h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.liste {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--bord);
+}
+
+.liste small {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+main a {
+  color: var(--accent);
+}
+
+.etiquette {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  background: #e8ecf0;
+}
+
+.etiquette.bon {
+  background: #dcf1e3;
+  color: #14532d;
+}
+
+.etiquette.moyen {
+  background: #fdefcf;
+  color: #6b4300;
+}
+
+.etiquette.mauvais {
+  background: #fbe0dd;
+  color: #8c1d15;
+}
