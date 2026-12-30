@@ -8,9 +8,19 @@ import asyncio
 import sys
 
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
 
 from ai.agent import creer_agent
 from ai.profil import lire_profil
+
+
+def confirmer(demande):
+    """Affiche ce que l'agent veut enregistrer et demande l'accord."""
+    print("\n--- À confirmer ---")
+    for nom, valeur in demande["parametres"].items():
+        if valeur is not None:
+            print(f"  {nom} : {valeur}")
+    return {"accepte": input("Enregistrer ? (oui/non) : ").strip().lower() == "oui"}
 
 
 async def main():
@@ -27,6 +37,9 @@ async def main():
         if not question:
             continue
         etat = await agent.ainvoke({"messages": [("human", question)]}, conversation, context=profil)
+        while demandes := etat.get("__interrupt__"):
+            decisions = {demande.id: confirmer(demande.value) for demande in demandes}
+            etat = await agent.ainvoke(Command(resume=decisions), conversation, context=profil)
         for message in etat["messages"][deja_vus:]:
             for appel in getattr(message, "tool_calls", []):
                 print(f"  [outil] {appel['name']} {appel['args']}")

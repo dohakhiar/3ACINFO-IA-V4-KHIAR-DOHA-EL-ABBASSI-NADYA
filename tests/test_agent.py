@@ -33,17 +33,14 @@ def consulter_tickets(numero: str) -> dict:
     return {"numero": numero, "statut": "ouvert"}
 
 
-@serveur.tool
-def enregistrer_ticket(titre: str) -> dict:
-    """Crée un ticket."""
-    return {"titre": titre}
-
-
 class FauxModele(FakeMessagesListChatModel):
     """Donne des réponses prévues d'avance et note ce qu'il reçoit."""
     recus: list = []
 
     def bind_tools(self, tools, **options):
+        return self
+
+    def with_structured_output(self, schema, **options):
         return self
 
     def _generate(self, messages, *args, **options):
@@ -58,9 +55,10 @@ def appel(outil, **parametres):
 class TestAgent(unittest.IsolatedAsyncioTestCase):
 
     def setUp(self):
-        remplacer = patch("ai.outils.client_mcp", lambda utilisateur_id: Client(serveur))
-        remplacer.start()
-        self.addCleanup(remplacer.stop)
+        for remplacer in (patch("ai.outils.client_mcp", lambda utilisateur_id: Client(serveur)),
+                          patch("ai.confirmation.noter")):
+            remplacer.start()
+            self.addCleanup(remplacer.stop)
 
     async def discuter(self, reponses, questions):
         """Fait répondre l'agent à plusieurs questions dans la même conversation."""
@@ -109,11 +107,6 @@ class TestAgent(unittest.IsolatedAsyncioTestCase):
         textes = [m.content for m in recus[1]]
         self.assertIn("Mon VPN est en panne", textes)
         self.assertIn("Quel message ?", textes)
-
-    async def test_ecriture_pas_encore_autorisee(self):
-        _, messages = await self.discuter(
-            [appel("enregistrer_ticket", titre="VPN"), AIMessage("Impossible.")], ["Crée un ticket"])
-        self.assertEqual(messages[2].status, "error")
 
 
 if __name__ == "__main__":
