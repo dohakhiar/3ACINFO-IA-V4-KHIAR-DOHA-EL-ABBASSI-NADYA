@@ -27,14 +27,16 @@ from backend.base import lister, ouvrir  # noqa: E402
 IMANE = Profil(1, "Imane", "utilisateur", "PC-001", "Windows 11")
 CONVERSATION = {"configurable": {"thread_id": "test"}}
 BROUILLON = BrouillonTicket(titre="VPN en panne", symptomes="Erreur d'authentification", essais_realises="Aucun",
-                            categorie="VPN", service="VPN", equipement="PC-001", impact=1, urgence=3)
+                            categorie="VPN", service="VPN", equipement="PC-001", impact=1, urgence=3, incident=None)
 
 enregistres = []
 serveur = FastMCP("Essai")
 
 
 @serveur.tool
-def enregistrer_ticket(titre: str) -> dict:
+def enregistrer_ticket(titre: str, operation: str = "", description: str = "", essais_realises: str = "",
+                       categorie: str = "", service: str = "", equipement: str | None = None, impact: int = 1,
+                       urgence: int = 1, incident: str | None = None) -> dict:
     """Crée un ticket."""
     if titre == "Interdit":
         raise ToolError("Panne déjà déclarée")
@@ -126,13 +128,17 @@ class TestConfirmation(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Panne déjà déclarée", etat["messages"][2].text)
         self.assertEqual(self.journal()[0]["statut"], "erreur")
 
-    async def test_brouillon_prepare_sans_confirmation(self):
+    async def test_brouillon_suivi_de_la_confirmation(self):
         appel = {"name": "preparer_ticket", "args": {}, "id": "1"}
-        etat = await self.lancer([AIMessage("", tool_calls=[appel]), AIMessage("Voici.")])
-        brouillon = json.loads(etat["messages"][2].text)
-        self.assertEqual(brouillon["operation"], "creer")
-        self.assertEqual(brouillon["description"], "Erreur d'authentification")
+        # Le faux modèle annonce un ticket sans l'enregistrer : le code doit quand même demander l'accord.
+        etat = await self.lancer([AIMessage("", tool_calls=[appel]), AIMessage("Ticket créé.")])
+        demande = etat["__interrupt__"][0].value
+        self.assertEqual(demande["outil"], "enregistrer_ticket")
+        self.assertEqual(demande["parametres"]["operation"], "creer")
+        self.assertEqual(demande["parametres"]["description"], "Erreur d'authentification")
         self.assertEqual(enregistres, [])
+        await self.repondre(accepte=True)
+        self.assertEqual(enregistres, ["VPN en panne"])
 
     def test_echanges_sans_les_outils(self):
         messages = [HumanMessage("Bonjour"), AIMessage("", tool_calls=[{"name": "x", "args": {}, "id": "1"}]),

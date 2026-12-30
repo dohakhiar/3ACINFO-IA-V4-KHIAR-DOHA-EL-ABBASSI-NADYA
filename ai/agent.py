@@ -3,7 +3,7 @@
 from langchain.agents import create_agent
 from langchain.agents.middleware import dynamic_prompt
 
-from ai.brouillon import outil_brouillon
+from ai.brouillon import enregistrer_apres_brouillon, outil_brouillon
 from ai.confirmation import controler_outil
 from ai.modele import creer_modele
 from ai.outils import outil_documentation, outils_mcp
@@ -19,12 +19,15 @@ Comment utiliser tes outils :
   Si c'est le cas, donne son numéro à l'utilisateur et ne propose pas de dépannage inutile.
 - Dépannage, configuration ou règle : utilise rechercher_documentation. Si le sujet change, cherche de nouveau
   avant de dire que la documentation ne répond pas.
+- Règle, conseil de sécurité ou question générale : donne toute la réponse en une fois, avec ses sources.
+  Une seule étape à la fois, c'est seulement pour guider un dépannage.
 - Question sur un ticket : utilise consulter_tickets.
-- Nouveau ticket : si l'utilisateur le demande ou l'accepte, utilise preparer_ticket, puis tout de suite
-  enregistrer_ticket avec les valeurs du brouillon. L'application affiche le brouillon et demande la confirmation :
-  ne la demande pas toi-même.
+- Nouveau ticket : si l'utilisateur le demande ou l'accepte, utilise preparer_ticket. L'application affiche
+  le brouillon, demande la confirmation et enregistre : ne demande pas la confirmation toi-même.
 - Compléter, clôturer ou rouvrir un ticket : utilise enregistrer_ticket.
-- N'annonce un ticket enregistré que si l'outil a réussi, avec son numéro, sa priorité et son échéance.
+  Avant de rouvrir, consulte le ticket, cherche une panne en cours et la règle de réouverture, puis résume.
+- Un ticket existe seulement si enregistrer_ticket a réussi. Donne alors le numéro, la priorité et l'échéance
+  de son résultat. N'invente jamais un numéro.
 - Priorité ou délai : utilise evaluer_priorite, ne les devine jamais.
 - Si un outil refuse ou échoue, explique pourquoi avec des mots simples."""
 
@@ -57,7 +60,7 @@ async def creer_agent(profil, memoire):
     return create_agent(
         modele,
         outils,
-        middleware=[choisir_prompt, controler_outil],
+        middleware=[choisir_prompt, enregistrer_apres_brouillon, controler_outil],
         context_schema=Profil,
         checkpointer=memoire,
     )
