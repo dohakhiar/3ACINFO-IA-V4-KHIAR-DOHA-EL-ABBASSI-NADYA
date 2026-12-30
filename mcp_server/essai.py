@@ -4,19 +4,20 @@
 """
 
 import asyncio
+import json
 
 from fastmcp.exceptions import ToolError
 
 from mcp_server.client import client_mcp
 
-IMANE = 1
+IMANE, REDA, HAJAR = 1, 2, 7
 
 
 async def appeler(client, outil, **parametres):
     print(f"\n{outil} {parametres}")
     try:
         resultat = await client.call_tool(outil, parametres)
-        print("  Résultat :", resultat.structured_content)
+        print(json.dumps(resultat.structured_content, ensure_ascii=False, indent=2))
     except ToolError as erreur:
         print("  Refusé :", erreur)
 
@@ -25,12 +26,20 @@ async def main():
     async with client_mcp(IMANE) as client:
         outils = await client.list_tools()
         print("Outils découverts :", [outil.name for outil in outils])
-        await appeler(client, "evaluer_priorite", service="VPN", impact=1, urgence=3)
-        await appeler(client, "evaluer_priorite", service="Impression", impact=2, urgence=2)
-        await appeler(client, "evaluer_priorite", service="Cafetière", impact=1, urgence=1)
+        print("\n===== IMANE =====")
+        await appeler(client, "rechercher_actifs_incidents", objet="equipement", mots="PC")
+        await appeler(client, "consulter_tickets")
+        await appeler(client, "consulter_tickets", numero="INC-1042")
 
-    async with client_mcp(999) as client:
-        await appeler(client, "evaluer_priorite", service="VPN", impact=1, urgence=3)
+    async with client_mcp(REDA) as client:
+        print("\n===== REDA =====")
+        await appeler(client, "consulter_tickets", numero="INC-1042")
+
+    async with client_mcp(HAJAR) as client:
+        print("\n===== HAJAR =====")
+        await appeler(client, "rechercher_actifs_incidents", objet="incident")
+        await appeler(client, "rechercher_actifs_incidents", objet="equipement", mots="imprimante 2e étage")
+        await appeler(client, "rechercher_actifs_incidents", objet="service", etat="cassé")
 
 
 asyncio.run(main())
