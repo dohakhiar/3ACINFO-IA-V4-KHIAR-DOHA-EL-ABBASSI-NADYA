@@ -24,15 +24,12 @@ export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agi
     if (await agir(action, corps)) setCompteRendu('')
   }
 
-  async function affecter(evenement) {
-    evenement.preventDefault()
+  async function affecter() {
     if (await agir('affectation', { technicien_id: Number(technicien) })) setTechnicien('')
   }
 
-  function reevaluer(evenement) {
-    evenement.preventDefault()
-    agir('priorite', { impact: Number(impact), urgence: Number(urgence) }, 'PATCH')
-  }
+  const reevaluer = () => agir('priorite', { impact: Number(impact), urgence: Number(urgence) }, 'PATCH')
+  const choisi = techniciens.find((t) => t.id === Number(technicien))
 
   return (
     <Panneau titre="Traitement" className="traitement">
@@ -65,23 +62,27 @@ export default function OutilsTechnicien({ ticket, utilisateur, techniciens, agi
       {(libre || traitant) && (
         <details>
           <summary>{libre ? 'Affecter à un technicien' : 'Réaffecter à un autre technicien'}</summary>
-          <form className="ajustement" onSubmit={affecter}>
-            <Champ libelle="Technicien" required value={technicien} onChange={setTechnicien}
+          <div className="ajustement">
+            <Champ libelle="Technicien" value={technicien} onChange={setTechnicien}
               choix={[['', 'Choisir…'], ...techniciens.filter((t) => t.id !== ticket.technicien_id)
                 .map((t) => [t.id, `${t.prenom} ${t.nom}`])]} />
-            <button type="submit" className="secondaire" disabled={envoi}>Affecter</button>
-          </form>
+            <BoutonConfirme libelle="Affecter" disabled={envoi || !choisi}
+              question={`Affecter ce ticket à ${choisi?.prenom} ${choisi?.nom} ?`}
+              detail="Seul ce technicien pourra ensuite le traiter." onConfirme={affecter} />
+          </div>
         </details>
       )}
 
       {traitant && (
         <details>
           <summary>Réévaluer la priorité</summary>
-          <form className="ajustement" onSubmit={reevaluer}>
+          <div className="ajustement">
             <Segments libelle="Personnes touchées" choix={IMPACTS} value={impact} onChange={setImpact} />
             <Segments libelle="Urgence" choix={URGENCES} value={urgence} onChange={setUrgence} />
-            <button type="submit" className="secondaire" disabled={envoi || inchange}>Enregistrer</button>
-          </form>
+            <BoutonConfirme libelle="Réévaluer" disabled={envoi || inchange}
+              question="Modifier la priorité de ce ticket ?"
+              detail="La priorité et l’échéance seront recalculées." onConfirme={reevaluer} />
+          </div>
         </details>
       )}
     </Panneau>

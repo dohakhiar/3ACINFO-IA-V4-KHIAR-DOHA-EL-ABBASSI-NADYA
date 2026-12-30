@@ -1,0 +1,6 @@
+/* Écran d'administration : le formulaire et la liste, bien séparés */
+.administration {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}

@@ -20,7 +20,7 @@ build/
 # Donnees generees (recreees par les scripts)
 *.db
 *.sqlite3
-chroma_db/
+data/chroma/
 
 # Journaux, editeurs, systeme
 *.log

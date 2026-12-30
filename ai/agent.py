@@ -27,7 +27,8 @@ Comment utiliser tes outils :
 - Compléter, clôturer ou rouvrir un ticket : utilise enregistrer_ticket.
   Avant de rouvrir, consulte le ticket, cherche une panne en cours et la règle de réouverture, puis résume.
 - Un ticket existe seulement si enregistrer_ticket a réussi. Donne alors le numéro, la priorité et l'échéance
-  de son résultat. N'invente jamais un numéro.
+  de son résultat. N'invente jamais un numéro. P1 = critique, P2 = élevée, P3 = moyenne, P4 = faible.
+  Écris l'échéance avec le jour et l'heure, sans les secondes.
 - Priorité ou délai : utilise evaluer_priorite, ne les devine jamais.
 - Si un outil refuse ou échoue, explique pourquoi avec des mots simples."""
 
