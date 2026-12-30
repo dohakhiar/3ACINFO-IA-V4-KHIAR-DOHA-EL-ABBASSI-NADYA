@@ -24,8 +24,10 @@ class BrouillonTicket(BaseModel):
     categorie: Literal["Réseau", "VPN", "Messagerie", "Impression", "Compte", "Logiciel", "Matériel", "Sécurité"]
     service: Literal["Wi-Fi", "VPN", "Messagerie", "Impression", "Comptes et accès",
                      "Partage de fichiers", "Téléphonie", "Postes de travail"]
-    equipement: str | None = Field(description="Code de l'équipement, par exemple PC-001, ou null")
-    impact: Literal[1, 2, 3] = Field(description="1 = une personne, 2 = une équipe, 3 = tout un site")
+    equipement: str | None = Field(description="Code de l'appareil en panne. PC-001 seulement si le problème vient de "
+                                                          "l'ordinateur. Pour une imprimante ou une souris sans code connu : null")
+    impact: Literal[1, 2, 3] = Field(description="1 = une personne, 2 = une équipe, 3 = tout un site. "
+                                                       "Toujours 1 si l'utilisateur n'a pas parlé d'autres personnes")
     urgence: Literal[1, 2, 3] = Field(description="1 = peut attendre, 2 = travail gêné, 3 = travail bloqué")
     incident: str | None = Field(default=None, description="Numéro PAN de la panne, seulement si l'utilisateur veut "
                                                            "y rattacher son ticket, sinon null")
