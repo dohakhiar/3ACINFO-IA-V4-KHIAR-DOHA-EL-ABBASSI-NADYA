@@ -1,0 +1,140 @@
+/* Fiche d'un ticket. Sa mise en page suit la place disponible, pas la taille de l'écran. */
+.fiche {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.fiche .retour {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+}
+
+.fiche .titre-page p {
+  margin-top: 0.375rem;
+}
+
+.fiche .titre-page .etiquette {
+  margin-right: 0.375rem;
+}
+
+.fiche .corps {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fiche .corps > div {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.fiche h3 {
+  margin: 1rem 0 0.125rem;
+}
+
+.fiche aside {
+  padding-top: 1.25rem;
+}
+
+.fiche dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.875rem 1.25rem;
+  margin: 0;
+}
+
+.fiche dt {
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+}
+
+.fiche dd {
+  margin: 0;
+}
+
+@container (min-width: 56rem) {
+  .fiche .corps {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+  }
+
+  .fiche aside {
+    order: 1;
+  }
+
+  .fiche dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Historique ---------- */
+.fil {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fil li {
+  position: relative;
+  padding: 0 0 1.125rem 1.5rem;
+}
+
+.fil li:last-child {
+  padding-bottom: 0;
+}
+
+.fil li::before {
+  content: '';
+  position: absolute;
+  top: 0.375rem;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--bord-champ);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.fil li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  bottom: -0.125rem;
+  left: 0.25rem;
+  width: 2px;
+  background: var(--bord);
+}
+
+.fil .prise_en_charge::before,
+.fil .intervention::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.fil .resolution::before {
+  border-color: var(--vert);
+  background: var(--vert);
+}
+
+.fil .reouverture::before {
+  border-color: var(--rouge);
+  background: var(--rouge);
+}
+
+.fil li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.fil strong {
+  font-weight: 600;
+}
+
+.reponse {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bord);
+}

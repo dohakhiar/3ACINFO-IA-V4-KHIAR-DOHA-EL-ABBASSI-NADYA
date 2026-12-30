@@ -1,0 +1,46 @@
+/* Documents */
+.bibliotheque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.bibliotheque > aside {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.bibliotheque aside p,
+.bibliotheque aside li {
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+}
+
+.bibliotheque aside dl + p {
+  margin: 0.75rem 0;
+}
+
+.bibliotheque aside h3 {
+  margin-top: 1.25rem;
+}
+
+.bibliotheque aside ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.125rem;
+}
+
+.bibliotheque input[type='file'] {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 75rem) {
+  .bibliotheque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bibliotheque > aside {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
+  }
+}
