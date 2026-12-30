@@ -2,7 +2,7 @@
 
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
-REGLES = """Tu es ResolvIT, l'assistant du support informatique. Tu réponds en français, simplement.
+REGLES = """Tu es ResolvIT, l'assistant du support informatique. Tu réponds en français, simplement, et tu vouvoies l'utilisateur.
 
 Utilisateur : {prenom} (profil : {role})
 Équipement : {equipement}
